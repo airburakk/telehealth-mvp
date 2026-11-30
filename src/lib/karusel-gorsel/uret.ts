@@ -7,7 +7,7 @@
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { denetimGecti, denetle, type Denetim, type Olustur } from "./denetim";
-import { hfUret, type HfAyar, type HfSonuc } from "./higgsfield";
+import { HfHata, hfUret, type HfAyar, type HfSonuc } from "./higgsfield";
 import { istemKur, STYLE_VERSION, type GorselOgesi } from "./istem";
 
 export const DENEME_SAYISI = 3;
@@ -38,8 +38,14 @@ export type GorselSecenek = {
 
 export class GirdiHatasi extends Error {}
 
+// Vercel yanıt sınırı 4,5 MB; base64 ≈ ×1,37 → PNG en çok 3 MB. Kart görsel kutusu ≈936 px geniş → 1600 px fazlasıyla yeter
+// (Higgsfield "1k" bugün 1344×752 veriyor; büyütülmez, yalnız daha büyük gelirse küçültülür).
+export const PNG_AZAMI_BAYT = 3 * 1024 * 1024;
+export const PNG_AZAMI_GENISLIK = 1600;
+
 async function sharpPng(raw: Buffer): Promise<{ png: Buffer; boyut: [number, number] }> {
-  const { data, info } = await sharp(raw).removeAlpha().png().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(raw).removeAlpha().resize({ width: PNG_AZAMI_GENISLIK, withoutEnlargement: true })
+    .png({ compressionLevel: 9 }).toBuffer({ resolveWithObject: true });
   return { png: data, boyut: [info.width, info.height] };
 }
 
@@ -84,6 +90,8 @@ export async function gorselUret(girdi: unknown, o: GorselSecenek): Promise<Gors
       const { raw, bilgi } = await hfUret(o.hf, istem, "16:9", deneme, o.sonZaman);
       if (bilgi.usd != null) { hfUsd += bilgi.usd; hfSayili = true; }
       const { png, boyut } = await pngYap(raw);
+      // Denetimden ÖNCE: yanıta sığmayacak görsel için model ücreti harcanmaz.
+      if (png.length > PNG_AZAMI_BAYT) throw new Error(`PNG çok büyük (${png.length} bayt > ${PNG_AZAMI_BAYT})`);
       const { denetim, usage } = await denetle(o.olustur, o.checkModel, png, item, kullanilan);
       inp += usage.input_tokens;
       out += usage.output_tokens;
@@ -91,8 +99,10 @@ export async function gorselUret(girdi: unknown, o: GorselSecenek): Promise<Gors
       const gecti = denetimGecti(denetim);
       log.push({ deneme, denetim, gecti, usage: bilgi, sha256: sha });
       if (gecti) kabul = { png, sha, boyut, nesne: denetim.kahraman_nesne };
-    } catch (exc) {   // bir deneme düşer, görsel devam eder (kalıcı kimlik hatası da kaydedilir; sonraki deneme de düşer)
+    } catch (exc) {   // bir deneme düşer, görsel devam eder
       log.push({ deneme, hata: kisa(exc, 400) });
+      // Kalıcı hata (401 kimlik / 404): yeniden denemek aynı sonucu verir → kalan denemeler harcanmaz.
+      if (exc instanceof HfHata && exc.kalici) break;
     }
   }
 

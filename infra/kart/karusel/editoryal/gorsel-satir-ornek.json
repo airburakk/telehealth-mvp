@@ -1,0 +1,221 @@
+{
+ "not": "ÜRETİLMİŞ — tests/unit/karusel-gorsel-kapi-sozlesme.test.ts; elle düzenleme",
+ "vakalar": {
+  "ilk-denemede-gecer": {
+   "gorsel": "haber-1",
+   "sonuc": "GECTI",
+   "png": "iVBORw0KGgoAAAANSUhEUgAABUAAAALwaGFtOmh0dHBzOi8vY2RuLm9ybmVrL2hhYmVyLTEtMS5wbmc=",
+   "pngSha256": "1c8af26caf8524dddb9f55ab357bd80395993ee179f5c4bea279cbc7b54c2666",
+   "kahramanNesne": "glass syringe",
+   "satir": {
+    "gorsel": "haber-1",
+    "sourceUrl": "https://ornek.org/1",
+    "sonuc": "GECTI",
+    "yedekGerekli": false,
+    "boyut": [
+     1344,
+     752
+    ],
+    "denemeler": [
+     {
+      "deneme": 1,
+      "denetim": {
+       "yazi_veya_harf": false,
+       "logo_veya_marka": false,
+       "insan_yuzu_veya_vucut": false,
+       "kan_yara_cerrahi": false,
+       "grafik_veya_bayrak": false,
+       "konuyla_ilgili": true,
+       "kahraman_nesne": "glass syringe",
+       "tekrar": false,
+       "aciklama": "sabit"
+      },
+      "gecti": true,
+      "usage": {
+       "usd": 0.01,
+       "requestId": "r1",
+       "sureSn": 0,
+       "model": "marketing-studio/image",
+       "resolution": "1k",
+       "quality": "medium"
+      },
+      "sha256": "1c8af26caf8524dddb9f55ab357bd80395993ee179f5c4bea279cbc7b54c2666"
+     }
+    ]
+   },
+   "styleVersion": "v4.3-2026-11-30",
+   "imageModel": "marketing-studio/image",
+   "checkModel": "claude-haiku-5-5",
+   "gorselUsd": 0.01,
+   "denetimUsd": 0.00017,
+   "sureSn": 0
+  },
+  "tekrar-sonra-gecer": {
+   "gorsel": "kapak",
+   "sonuc": "GECTI",
+   "png": "iVBORw0KGgoAAAANSUhEUgAABUAAAALwaGFtOmh0dHBzOi8vY2RuLm9ybmVrL2thcGFrLTIucG5n",
+   "pngSha256": "7904b07ccbed187dc5b3467d76dce71a5ead65d8e2cf20b965396e04711f4d0b",
+   "kahramanNesne": "clinic room",
+   "satir": {
+    "gorsel": "kapak",
+    "sourceUrl": "https://ornek.org/1",
+    "sonuc": "GECTI",
+    "yedekGerekli": false,
+    "boyut": [
+     1344,
+     752
+    ],
+    "denemeler": [
+     {
+      "deneme": 1,
+      "denetim": {
+       "yazi_veya_harf": false,
+       "logo_veya_marka": false,
+       "insan_yuzu_veya_vucut": false,
+       "kan_yara_cerrahi": false,
+       "grafik_veya_bayrak": false,
+       "konuyla_ilgili": true,
+       "kahraman_nesne": "glass syringe",
+       "tekrar": true,
+       "aciklama": "sabit"
+      },
+      "gecti": false,
+      "usage": {
+       "usd": 0.01,
+       "requestId": "r1",
+       "sureSn": 0,
+       "model": "marketing-studio/image",
+       "resolution": "1k",
+       "quality": "medium"
+      },
+      "sha256": "7622534528e32cb6326d6e4d0e68a416617d61c8171771cf25a131f840080ad8"
+     },
+     {
+      "deneme": 2,
+      "denetim": {
+       "yazi_veya_harf": false,
+       "logo_veya_marka": false,
+       "insan_yuzu_veya_vucut": false,
+       "kan_yara_cerrahi": false,
+       "grafik_veya_bayrak": false,
+       "konuyla_ilgili": true,
+       "kahraman_nesne": "clinic room",
+       "tekrar": false,
+       "aciklama": "sabit"
+      },
+      "gecti": true,
+      "usage": {
+       "usd": 0.01,
+       "requestId": "r2",
+       "sureSn": 0,
+       "model": "marketing-studio/image",
+       "resolution": "1k",
+       "quality": "medium"
+      },
+      "sha256": "7904b07ccbed187dc5b3467d76dce71a5ead65d8e2cf20b965396e04711f4d0b"
+     }
+    ]
+   },
+   "styleVersion": "v4.3-2026-11-30",
+   "imageModel": "marketing-studio/image",
+   "checkModel": "claude-haiku-5-5",
+   "gorselUsd": 0.02,
+   "denetimUsd": 0.00033,
+   "sureSn": 0
+  },
+  "uc-denemede-kalir": {
+   "gorsel": "haber-5",
+   "sonuc": "KALDI",
+   "png": null,
+   "pngSha256": null,
+   "kahramanNesne": null,
+   "satir": {
+    "gorsel": "haber-5",
+    "sourceUrl": "https://ornek.org/1",
+    "sonuc": "KALDI",
+    "yedekGerekli": true,
+    "boyut": null,
+    "denemeler": [
+     {
+      "deneme": 1,
+      "denetim": {
+       "yazi_veya_harf": false,
+       "logo_veya_marka": false,
+       "insan_yuzu_veya_vucut": false,
+       "kan_yara_cerrahi": false,
+       "grafik_veya_bayrak": false,
+       "konuyla_ilgili": false,
+       "kahraman_nesne": "toy",
+       "tekrar": false,
+       "aciklama": "sabit"
+      },
+      "gecti": false,
+      "usage": {
+       "usd": 0.01,
+       "requestId": "r1",
+       "sureSn": 0,
+       "model": "marketing-studio/image",
+       "resolution": "1k",
+       "quality": "medium"
+      },
+      "sha256": "dc5ffda5865c7116e08b8c75f338734cf804c23e25af3913b9a2f3ff09547f4c"
+     },
+     {
+      "deneme": 2,
+      "denetim": {
+       "yazi_veya_harf": false,
+       "logo_veya_marka": false,
+       "insan_yuzu_veya_vucut": false,
+       "kan_yara_cerrahi": false,
+       "grafik_veya_bayrak": false,
+       "konuyla_ilgili": false,
+       "kahraman_nesne": "toy",
+       "tekrar": false,
+       "aciklama": "sabit"
+      },
+      "gecti": false,
+      "usage": {
+       "usd": 0.01,
+       "requestId": "r2",
+       "sureSn": 0,
+       "model": "marketing-studio/image",
+       "resolution": "1k",
+       "quality": "medium"
+      },
+      "sha256": "85c74e1d78bee8c6b1745174d43fcc9dfb698102e91f6dddab8e2ebd59dd025a"
+     },
+     {
+      "deneme": 3,
+      "denetim": {
+       "yazi_veya_harf": false,
+       "logo_veya_marka": false,
+       "insan_yuzu_veya_vucut": false,
+       "kan_yara_cerrahi": false,
+       "grafik_veya_bayrak": false,
+       "konuyla_ilgili": false,
+       "kahraman_nesne": "cube",
+       "tekrar": false,
+       "aciklama": "sabit"
+      },
+      "gecti": false,
+      "usage": {
+       "usd": 0.01,
+       "requestId": "r3",
+       "sureSn": 0,
+       "model": "marketing-studio/image",
+       "resolution": "1k",
+       "quality": "medium"
+      },
+      "sha256": "8a392f60415e81883a0b8d61d749c43e4f49129646e80e19612331dabea52555"
+     }
+    ]
+   },
+   "styleVersion": "v4.3-2026-11-30",
+   "imageModel": "marketing-studio/image",
+   "checkModel": "claude-haiku-5-5",
+   "gorselUsd": 0.03,
+   "denetimUsd": 0.0005,
+   "sureSn": 0
+  }
+ }
+}

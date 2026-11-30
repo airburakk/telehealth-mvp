@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import { denetimDogrula, type Denetim } from "@/lib/karusel-gorsel/denetim";
-import { GirdiHatasi, girdiOku, gorselUret, type GorselSecenek } from "@/lib/karusel-gorsel/uret";
+import { istekSuresi } from "@/lib/karusel-gorsel/higgsfield";
+import { GirdiHatasi, girdiOku, gorselUret, PNG_AZAMI_BAYT, PNG_AZAMI_GENISLIK, type GorselSecenek } from "@/lib/karusel-gorsel/uret";
 
 const ITEM = { detailTitle: "Hepatit B'de yeni hücre modeli", detailSummary: "Laboratuvar çalışması.", detailCategory: "Akademik", sourceUrl: "https://ornek.org/a" };
 const temiz = (nesne: string, ek: Partial<Denetim> = {}): Denetim => ({
@@ -96,7 +97,10 @@ describe("gorselUret", () => {
   it("Higgsfield hatası denemeyi düşürür, kimlik değeri kayda sızmaz", async () => {
     const y = await gorselUret({ gorsel: "haber-1", item: ITEM }, secenek([], sahteHf({ post401: true })));
     expect(y.sonuc).toBe("KALDI");
-    expect(y.satir.denemeler.every((d) => "hata" in d && d.hata.includes("HTTP 401"))).toBe(true);
+    // kalıcı hata: tek deneme, kalan ikisi harcanmaz
+    expect(y.satir.denemeler).toHaveLength(1);
+    expect(y.satir.denemeler[0]).toMatchObject({ deneme: 1 });
+    expect((y.satir.denemeler[0] as { hata: string }).hata).toContain("HTTP 401");
     expect(JSON.stringify(y)).not.toContain("gizli");
   });
 
@@ -128,6 +132,34 @@ describe("gerçek PNG çevirici (sharp)", () => {
     const meta = await sharp(Buffer.from(y.png!, "base64")).metadata();
     expect([meta.format, meta.channels, meta.hasAlpha]).toEqual(["png", 3, false]);
     expect(y.satir.boyut).toEqual([16, 9]);
+  });
+
+  it("geniş görsel 1600 px'e indirilir, küçük görsel büyütülmez", async () => {
+    const sharp = (await import("sharp")).default;
+    const genis = await sharp({ create: { width: 2400, height: 1350, channels: 3, background: "#ffffff" } }).png().toBuffer();
+    const hf = sahteHf();
+    const f = hf.f;
+    const o = secenek([temiz("x")], { ...hf, f: (async (u: string, i?: RequestInit) => (u.startsWith("https://cdn.ornek/") ? new Response(genis) : f(u, i))) as typeof fetch });
+    delete o.pngYap;
+    const y = await gorselUret({ gorsel: "haber-2", item: ITEM }, o);
+    expect(y.satir.boyut).toEqual([PNG_AZAMI_GENISLIK, 900]);
+  });
+});
+
+describe("boyut ve süre güvenceleri", () => {
+  it("3 MB'ı aşan PNG denetime gitmeden düşer (model ücreti yok)", async () => {
+    const mesajlar: Anthropic.MessageCreateParamsNonStreaming[] = [];
+    const o = { ...secenek([temiz("x"), temiz("x"), temiz("x")], sahteHf(), mesajlar),
+      pngYap: async () => ({ png: Buffer.alloc(PNG_AZAMI_BAYT + 1), boyut: [1, 1] as [number, number] }) };
+    const y = await gorselUret({ gorsel: "haber-1", item: ITEM }, o);
+    expect(y.sonuc).toBe("KALDI");
+    expect((y.satir.denemeler[0] as { hata: string }).hata).toContain("PNG çok büyük");
+    expect(mesajlar).toHaveLength(0);
+  });
+  it("istek süresi kalan zamanla sınırlanır, en az 1 sn", () => {
+    expect(istekSuresi(120_000, 1_000_000, 0)).toBe(120_000);
+    expect(istekSuresi(120_000, 50_000, 0)).toBe(50_000);
+    expect(istekSuresi(120_000, 0, 10_000)).toBe(1000);
   });
 });
 
