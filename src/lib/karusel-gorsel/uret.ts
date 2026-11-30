@@ -1,0 +1,112 @@
+// Karusel TEK görsel: üret (Higgsfield) → PNG'ye çevir → denetle (Claude görü) → en çok 3 deneme. YAYINLAMAZ, DB'ye YAZMAZ.
+// KAYNAK: Atölye gorsel.py `main` döngüsü. Vercel yanıt sınırı (4,5 MB) yüzünden uç günü değil TEK görseli üretir;
+// n8n 6 haberi sırayla, kapağı EN SON çağırır ve geçen görsellerin `kahramanNesne`'sini sonraki çağrıya `kullanilan`
+// olarak verir (v4.3 tekrar engeli). Satır (`satir`) = gorsel.py QA-gorsel.json `gorseller[]` öğesi BİREBİR şema —
+// kart'taki kalite_kapisi.py `_kabul_edilen_gorsel` bunu okur: GEÇTİ için TAM BİR geçen deneme + sha256 = dönen PNG.
+// İnsan onayı YOK (👤 15.11): 3 denemede geçmezse `sonuc: KALDI`, `png: null` → gün KALDI (fail-closed, yedek kütüphane yok).
+import { createHash } from "node:crypto";
+import sharp from "sharp";
+import { denetimGecti, denetle, type Denetim, type Olustur } from "./denetim";
+import { hfUret, type HfAyar, type HfSonuc } from "./higgsfield";
+import { istemKur, STYLE_VERSION, type GorselOgesi } from "./istem";
+
+export const DENEME_SAYISI = 3;
+export const GORSEL_ADLARI = ["kapak", "haber-1", "haber-2", "haber-3", "haber-4", "haber-5", "haber-6"] as const;
+export type GorselAdi = (typeof GORSEL_ADLARI)[number];
+// USD / MTok (giriş, çıkış) — karusel-editoryal ile aynı tablo (claude-api fiyat önbelleği). Tahminîdir; Console esastır.
+const PRICES: Record<string, [number, number]> = {
+  "claude-haiku-5-5": [0.1, 0.5], "claude-haiku-4-5": [1.0, 5.0], "claude-sonnet-5-5": [2.0, 10.0],
+};
+
+export type DenemeKaydi =
+  | { deneme: number; hata: string }
+  | { deneme: number; denetim: Denetim; gecti: boolean; usage: HfSonuc; sha256: string };
+export type GorselSatiri = {
+  gorsel: GorselAdi; sourceUrl: string | null; sonuc: "GECTI" | "KALDI"; yedekGerekli: boolean;
+  boyut: [number, number] | null; denemeler: DenemeKaydi[];
+};
+export type GorselYaniti = {
+  gorsel: GorselAdi; sonuc: "GECTI" | "KALDI"; png: string | null; pngSha256: string | null; kahramanNesne: string | null;
+  satir: GorselSatiri; styleVersion: string; imageModel: string; checkModel: string;
+  gorselUsd: number | null; denetimUsd: number; sureSn: number;
+};
+export type GorselSecenek = {
+  hf: HfAyar; olustur: Olustur; checkModel: string; sonZaman: number; simdi?: () => number;
+  /** Testte sahte; varsayılan sharp (RGB PNG — gorsel.py `Image.convert('RGB').save(PNG)` karşılığı). */
+  pngYap?: (raw: Buffer) => Promise<{ png: Buffer; boyut: [number, number] }>;
+};
+
+export class GirdiHatasi extends Error {}
+
+async function sharpPng(raw: Buffer): Promise<{ png: Buffer; boyut: [number, number] }> {
+  const { data, info } = await sharp(raw).removeAlpha().png().toBuffer({ resolveWithObject: true });
+  return { png: data, boyut: [info.width, info.height] };
+}
+
+const kisa = (x: unknown, n: number) => (x instanceof Error ? x.message : String(x)).slice(0, n);
+
+/** Gövdeyi denetler: `gorsel` adı, öğe metni (editorial.items[i] AYNEN), `kullanilan` (≤ 6 kısa ad). */
+export function girdiOku(g: unknown): { gorsel: GorselAdi; item: GorselOgesi; kullanilan: string[] } {
+  const o = (g ?? {}) as { gorsel?: unknown; item?: unknown; kullanilan?: unknown };
+  if (typeof o.gorsel !== "string" || !(GORSEL_ADLARI as readonly string[]).includes(o.gorsel)) throw new GirdiHatasi("gorsel adı geçersiz");
+  const it = (o.item ?? {}) as Record<string, unknown>;
+  if (typeof it.detailTitle !== "string" || !it.detailTitle.trim() || typeof it.detailSummary !== "string") throw new GirdiHatasi("item.detailTitle/detailSummary eksik");
+  if (it.detailTitle.length > 300 || it.detailSummary.length > 1000) throw new GirdiHatasi("item metni çok uzun");
+  for (const k of ["detailCategory", "sourceUrl"] as const) {
+    if (it[k] != null && typeof it[k] !== "string") throw new GirdiHatasi(`item.${k} metin değil`);
+  }
+  const kul = o.kullanilan ?? [];
+  if (!Array.isArray(kul) || kul.length > 6 || !kul.every((k) => typeof k === "string" && k.trim() && k.length <= 80)) {
+    throw new GirdiHatasi("kullanilan en çok 6 kısa metin olmalı");
+  }
+  return {
+    gorsel: o.gorsel as GorselAdi,
+    item: { detailTitle: it.detailTitle, detailSummary: it.detailSummary, detailCategory: (it.detailCategory as string | undefined) ?? null, sourceUrl: (it.sourceUrl as string | undefined) ?? null },
+    kullanilan: kul as string[],
+  };
+}
+
+export async function gorselUret(girdi: unknown, o: GorselSecenek): Promise<GorselYaniti> {
+  const { gorsel, item, kullanilan } = girdiOku(girdi);   // ücretli çağrıdan ÖNCE girdi denetimi
+  const simdi = o.simdi ?? Date.now;
+  const pngYap = o.pngYap ?? sharpPng;
+  const lead = gorsel === "kapak";
+  const slot = lead ? 0 : Number(gorsel.split("-")[1]);   // renk + açı sıraya bağlı (gorsel.py ile aynı)
+  const istem = istemKur(item, lead, slot, kullanilan);
+  const t0 = simdi();
+  const log: DenemeKaydi[] = [];
+  let inp = 0, out = 0, hfUsd = 0, hfSayili = false;
+  let kabul: { png: Buffer; sha: string; boyut: [number, number]; nesne: string } | null = null;
+
+  for (let deneme = 1; deneme <= DENEME_SAYISI && !kabul; deneme++) {
+    if (simdi() > o.sonZaman) { log.push({ deneme, hata: "süre doldu (uç tavanı)" }); break; }
+    try {
+      const { raw, bilgi } = await hfUret(o.hf, istem, "16:9", deneme, o.sonZaman);
+      if (bilgi.usd != null) { hfUsd += bilgi.usd; hfSayili = true; }
+      const { png, boyut } = await pngYap(raw);
+      const { denetim, usage } = await denetle(o.olustur, o.checkModel, png, item, kullanilan);
+      inp += usage.input_tokens;
+      out += usage.output_tokens;
+      const sha = createHash("sha256").update(png).digest("hex");
+      const gecti = denetimGecti(denetim);
+      log.push({ deneme, denetim, gecti, usage: bilgi, sha256: sha });
+      if (gecti) kabul = { png, sha, boyut, nesne: denetim.kahraman_nesne };
+    } catch (exc) {   // bir deneme düşer, görsel devam eder (kalıcı kimlik hatası da kaydedilir; sonraki deneme de düşer)
+      log.push({ deneme, hata: kisa(exc, 400) });
+    }
+  }
+
+  const [pi, po] = PRICES[o.checkModel] ?? [0, 0];
+  const satir: GorselSatiri = {
+    gorsel, sourceUrl: item.sourceUrl ?? null, sonuc: kabul ? "GECTI" : "KALDI", yedekGerekli: !kabul,
+    boyut: kabul ? kabul.boyut : null, denemeler: log,
+  };
+  return {
+    gorsel, sonuc: satir.sonuc, png: kabul ? kabul.png.toString("base64") : null, pngSha256: kabul?.sha ?? null,
+    kahramanNesne: kabul?.nesne ?? null, satir, styleVersion: STYLE_VERSION, imageModel: o.hf.model, checkModel: o.checkModel,
+    // Higgsfield bazı modellerde dolar tahmini vermiyor → null = "sağlayıcı sayı vermedi" (Console'dan okunur).
+    gorselUsd: hfSayili ? Math.round(hfUsd * 1e4) / 1e4 : null,
+    denetimUsd: Math.round((inp / 1e6 * pi + out / 1e6 * po) * 1e5) / 1e5,
+    sureSn: Math.round((simdi() - t0) / 100) / 10,
+  };
+}
