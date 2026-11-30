@@ -30,6 +30,7 @@ export type AiFeature =
   | "news-title-translate"   // lib/translate-news (ingest)
   | "news-summary-translate" // lib/translate-news (cron translate-news)
   | "karusel-editoryal"      // lib/karusel-editoryal (Instagram karuseli metni + ikinci model doğrulaması; n8n → /api/karusel/editoryal)
+  | "karusel-gorsel"         // lib/karusel-gorsel (Instagram karuseli görsel denetimi — Claude görü; n8n → /api/karusel/gorsel)
   | "live-token";            // api/realtime/token — Gemini Live oturumu (token adedi; dakika ücreti Google'da)
 
 export const AI_FEATURE_LABEL: Record<AiFeature, string> = {
@@ -53,6 +54,7 @@ export const AI_FEATURE_LABEL: Record<AiFeature, string> = {
   "news-title-translate": "Haber başlığı çevirisi (gece)",
   "news-summary-translate": "Haber özet girişi çevirisi (gece)",
   "karusel-editoryal": "Instagram karuseli metni (sabah)",
+  "karusel-gorsel": "Instagram karuseli görsel denetimi (sabah)",
   "live-token": "Canlı tercüman oturumu (Gemini)",
 };
 
