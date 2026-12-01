@@ -206,6 +206,12 @@ const nextConfig: NextConfig = {
     "/api/dicom/redact-preview": ["./node_modules/@cornerstonejs/codec-*/dist/*.wasm"],
     "/api/partner/consultation-requests": ["./node_modules/@cornerstonejs/codec-*/dist/*.wasm"],
     "/api/cases/[id]/consult-pool": ["./node_modules/@cornerstonejs/codec-*/dist/*.wasm"],
+    // 2026-12-01 — karusel görsel ucu sharp kullanır; sharp'ın yerel ikilisi libvips'i dlopen ile yükler (JS require
+    // değil) → izleyici libvips-cpp.so'yu bulamadı, üretimde rota yüklenirken ERR_DLOPEN_FAILED (500) verdi. Açıkça dahil.
+    "/api/karusel/gorsel": [
+      "./node_modules/@img/sharp-linux-x64/**/*",
+      "./node_modules/@img/sharp-libvips-linux-x64/**/*",
+    ],
   },
   // Turbopack (Next 16 varsayılan builder)
   turbopack: {
