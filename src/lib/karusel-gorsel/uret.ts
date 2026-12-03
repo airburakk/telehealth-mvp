@@ -4,6 +4,8 @@
 // olarak verir (v4.3 tekrar engeli). Satır (`satir`) = gorsel.py QA-gorsel.json `gorseller[]` öğesi BİREBİR şema —
 // kart'taki kalite_kapisi.py `_kabul_edilen_gorsel` bunu okur: GEÇTİ için TAM BİR geçen deneme + sha256 = dönen PNG.
 // İnsan onayı YOK (👤 15.11): 3 denemede geçmezse `sonuc: KALDI`, `png: null` → gün KALDI (fail-closed, yedek kütüphane yok).
+// `hataTuru` (03.12): KALDI'nın NEDENİ. `icerik` = görsel üretildi ama denetimden geçmedi (normal sonuç); diğerleri altyapı
+// sorunudur (kimlik/kredi/model/sağlayıcı/denetim/süre) ve n8n'de koşuyu KIRMIZIYA çevirir — yoksa 200+KALDI sessiz kalır.
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { denetimGecti, denetle, type Denetim, type Olustur } from "./denetim";
@@ -13,6 +15,10 @@ import { istemKur, STYLE_VERSION, type GorselOgesi } from "./istem";
 export const DENEME_SAYISI = 3;
 export const GORSEL_ADLARI = ["kapak", "haber-1", "haber-2", "haber-3", "haber-4", "haber-5", "haber-6"] as const;
 export type GorselAdi = (typeof GORSEL_ADLARI)[number];
+export const HATA_TURLERI = ["icerik", "kimlik", "kredi", "model", "saglayici", "denetim", "sure", "diger"] as const;
+export type HataTuru = (typeof HATA_TURLERI)[number];
+/** Altyapı hatası mı? (`icerik` dışındaki her tür) — n8n bunu koşuyu kırmızıya çevirmek için kullanır. */
+export const altyapiHatasi = (t: HataTuru | null): boolean => t !== null && t !== "icerik";
 // USD / MTok (giriş, çıkış) — karusel-editoryal ile aynı tablo (claude-api fiyat önbelleği). Tahminîdir; Console esastır.
 const PRICES: Record<string, [number, number]> = {
   "claude-haiku-5-5": [0.1, 0.5], "claude-haiku-4-5": [1.0, 5.0], "claude-sonnet-5-5": [2.0, 10.0],
@@ -29,6 +35,8 @@ export type GorselYaniti = {
   gorsel: GorselAdi; sonuc: "GECTI" | "KALDI"; png: string | null; pngSha256: string | null; kahramanNesne: string | null;
   satir: GorselSatiri; styleVersion: string; imageModel: string; checkModel: string;
   gorselUsd: number | null; denetimUsd: number; sureSn: number;
+  /** GEÇTİ'de null. KALDI'da neden; `satir` şeması (kart kalite kapısı sözleşmesi) DEĞİŞMEZ, alan yalnız üst düzeyde. */
+  hataTuru: HataTuru | null;
 };
 export type GorselSecenek = {
   hf: HfAyar; olustur: Olustur; checkModel: string; sonZaman: number; simdi?: () => number;
@@ -50,6 +58,23 @@ async function sharpPng(raw: Buffer): Promise<{ png: Buffer; boyut: [number, num
 }
 
 const kisa = (x: unknown, n: number) => (x instanceof Error ? x.message : String(x)).slice(0, n);
+
+type Asama = "uretim" | "png" | "denetim";
+const KREDI_DESENI = /credit|balance|insufficient|quota|payment|billing/i;
+
+/** Bir denemenin hatasını, düştüğü aşamaya göre türe ayırır. Metin desenleri yalnız Higgsfield yanıtına uygulanır. */
+export function hataTuruBul(exc: unknown, asama: Asama): HataTuru {
+  const m = kisa(exc, 600);
+  if (/süre doldu|zaman aşımı/i.test(m) && !(exc instanceof HfHata && exc.durum != null)) return "sure";
+  if (asama === "denetim") return "denetim";
+  if (asama === "png") return "diger";
+  if (!(exc instanceof HfHata)) return "saglayici";   // ağ hatası, AbortSignal zaman aşımı vb.
+  if (exc.durum === 401) return "kimlik";
+  if (exc.durum === 402 || (exc.durum != null && KREDI_DESENI.test(m))) return "kredi";
+  if (exc.durum === 404) return "model";
+  if (/sonuç=nsfw/.test(m)) return "icerik";   // sağlayıcının kendi içerik denetimi: görsel konusu sorunu, altyapı değil
+  return "saglayici";
+}
 
 /** Gövdeyi denetler: `gorsel` adı, öğe metni (editorial.items[i] AYNEN), `kullanilan` (≤ 6 kısa ad). */
 export function girdiOku(g: unknown): { gorsel: GorselAdi; item: GorselOgesi; kullanilan: string[] } {
@@ -83,24 +108,31 @@ export async function gorselUret(girdi: unknown, o: GorselSecenek): Promise<Gors
   const log: DenemeKaydi[] = [];
   let inp = 0, out = 0, hfUsd = 0, hfSayili = false;
   let kabul: { png: Buffer; sha: string; boyut: [number, number]; nesne: string } | null = null;
+  let sonTur: HataTuru | null = null;
+  let denetimeUlasti = false;
 
   for (let deneme = 1; deneme <= DENEME_SAYISI && !kabul; deneme++) {
-    if (simdi() > o.sonZaman) { log.push({ deneme, hata: "süre doldu (uç tavanı)" }); break; }
+    if (simdi() > o.sonZaman) { log.push({ deneme, hata: "süre doldu (uç tavanı)" }); sonTur = "sure"; break; }
+    let asama: Asama = "uretim";
     try {
       const { raw, bilgi } = await hfUret(o.hf, istem, "16:9", deneme, o.sonZaman);
+      asama = "png";
       if (bilgi.usd != null) { hfUsd += bilgi.usd; hfSayili = true; }
       const { png, boyut } = await pngYap(raw);
       // Denetimden ÖNCE: yanıta sığmayacak görsel için model ücreti harcanmaz.
       if (png.length > PNG_AZAMI_BAYT) throw new Error(`PNG çok büyük (${png.length} bayt > ${PNG_AZAMI_BAYT})`);
+      asama = "denetim";
       const { denetim, usage } = await denetle(o.olustur, o.checkModel, png, item, kullanilan);
       inp += usage.input_tokens;
       out += usage.output_tokens;
       const sha = createHash("sha256").update(png).digest("hex");
       const gecti = denetimGecti(denetim);
       log.push({ deneme, denetim, gecti, usage: bilgi, sha256: sha });
+      denetimeUlasti = true;
       if (gecti) kabul = { png, sha, boyut, nesne: denetim.kahraman_nesne };
     } catch (exc) {   // bir deneme düşer, görsel devam eder
       log.push({ deneme, hata: kisa(exc, 400) });
+      sonTur = hataTuruBul(exc, asama);
       // Kalıcı hata (401 kimlik / 404): yeniden denemek aynı sonucu verir → kalan denemeler harcanmaz.
       if (exc instanceof HfHata && exc.kalici) break;
     }
@@ -118,5 +150,8 @@ export async function gorselUret(girdi: unknown, o: GorselSecenek): Promise<Gors
     gorselUsd: hfSayili ? Math.round(hfUsd * 1e4) / 1e4 : null,
     denetimUsd: Math.round((inp / 1e6 * pi + out / 1e6 * po) * 1e5) / 1e5,
     sureSn: Math.round((simdi() - t0) / 100) / 10,
+    // En az bir görsel denetimden döndüyse sorun içeriktir (sağlayıcı ve denetim o koşuda çalıştı); hiç dönmediyse
+    // son denemenin altyapı nedeni. Kredi bir haberin ortasında biterse sonraki haberler tam altyapı hatası verir.
+    hataTuru: kabul ? null : denetimeUlasti ? "icerik" : (sonTur ?? "diger"),
   };
 }

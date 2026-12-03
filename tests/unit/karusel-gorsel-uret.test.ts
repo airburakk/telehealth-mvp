@@ -4,7 +4,10 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import { denetimDogrula, type Denetim } from "@/lib/karusel-gorsel/denetim";
 import { istekSuresi } from "@/lib/karusel-gorsel/higgsfield";
-import { GirdiHatasi, girdiOku, gorselUret, PNG_AZAMI_BAYT, PNG_AZAMI_GENISLIK, type GorselSecenek } from "@/lib/karusel-gorsel/uret";
+import { HfHata } from "@/lib/karusel-gorsel/higgsfield";
+import {
+  altyapiHatasi, GirdiHatasi, girdiOku, gorselUret, hataTuruBul, PNG_AZAMI_BAYT, PNG_AZAMI_GENISLIK, type GorselSecenek,
+} from "@/lib/karusel-gorsel/uret";
 
 const ITEM = { detailTitle: "Hepatit B'de yeni hücre modeli", detailSummary: "Laboratuvar çalışması.", detailCategory: "Akademik", sourceUrl: "https://ornek.org/a" };
 const temiz = (nesne: string, ek: Partial<Denetim> = {}): Denetim => ({
@@ -14,7 +17,7 @@ const temiz = (nesne: string, ek: Partial<Denetim> = {}): Denetim => ({
 
 type Cagri = { url: string; method: string; headers: Record<string, string>; body?: string };
 
-function sahteHf(o: { durumlar?: string[]; resimUrl?: string; post401?: boolean } = {}) {
+function sahteHf(o: { durumlar?: string[]; resimUrl?: string; post401?: boolean; postHata?: { durum: number; metin: string } } = {}) {
   const cagrilar: Cagri[] = [];
   let n = 0;
   const f = (async (url: string, init?: RequestInit) => {
@@ -23,6 +26,7 @@ function sahteHf(o: { durumlar?: string[]; resimUrl?: string; post401?: boolean 
     if (url.includes("/estimate/")) return js({ usd: 0.02 });
     if (url.endsWith("/marketing-studio/image") && init?.method === "POST") {
       if (o.post401) return new Response("nope", { status: 401 });
+      if (o.postHata) return new Response(o.postHata.metin, { status: o.postHata.durum });
       n += 1;
       return js({ request_id: `r${n}`, status: "queued", status_url: `https://api.higgsfield.ai/requests/r${n}/status` });
     }
@@ -92,6 +96,8 @@ describe("gorselUret", () => {
     expect(y).toMatchObject({ sonuc: "KALDI", png: null, pngSha256: null, kahramanNesne: null });
     expect(y.satir).toMatchObject({ sonuc: "KALDI", yedekGerekli: true, boyut: null });
     expect(y.satir.denemeler).toHaveLength(3);
+    expect(y.hataTuru).toBe("icerik");
+    expect(altyapiHatasi(y.hataTuru)).toBe(false);
   });
 
   it("Higgsfield hatası denemeyi düşürür, kimlik değeri kayda sızmaz", async () => {
@@ -102,6 +108,7 @@ describe("gorselUret", () => {
     expect(y.satir.denemeler[0]).toMatchObject({ deneme: 1 });
     expect((y.satir.denemeler[0] as { hata: string }).hata).toContain("HTTP 401");
     expect(JSON.stringify(y)).not.toContain("gizli");
+    expect(y.hataTuru).toBe("kimlik");
   });
 
   it("failed durumu ve https olmayan görsel adresi reddedilir", async () => {
@@ -117,6 +124,69 @@ describe("gorselUret", () => {
     const y = await gorselUret({ gorsel: "haber-1", item: ITEM }, o);
     expect(y.sonuc).toBe("KALDI");
     expect(hf.cagrilar).toHaveLength(0);
+  });
+});
+
+describe("hata türü (sessiz 200+KALDI'yı görünür kılar)", () => {
+  it("GEÇTİ'de hataTuru null", async () => {
+    const y = await gorselUret({ gorsel: "haber-1", item: ITEM }, secenek([temiz("x")]));
+    expect(y.hataTuru).toBeNull();
+    expect(altyapiHatasi(y.hataTuru)).toBe(false);
+  });
+
+  it.each([
+    [402, "Payment Required", "kredi", 1],
+    [403, '{"detail":"Insufficient credits"}', "kredi", 3],
+    [404, "Not Found", "model", 1],
+    [500, "Internal Server Error", "saglayici", 3],
+  ])("Higgsfield HTTP %i → %s (kalıcıysa tek deneme)", async (durum, metin, tur, deneme) => {
+    const y = await gorselUret({ gorsel: "haber-2", item: ITEM }, secenek([], sahteHf({ postHata: { durum, metin } })));
+    expect(y.sonuc).toBe("KALDI");
+    expect(y.hataTuru).toBe(tur);
+    expect(altyapiHatasi(y.hataTuru)).toBe(true);
+    expect(y.satir.denemeler).toHaveLength(deneme);
+  });
+
+  it("sağlayıcı 'failed' → saglayici; 'nsfw' → icerik", async () => {
+    const f = await gorselUret({ gorsel: "haber-1", item: ITEM }, secenek([], sahteHf({ durumlar: ["failed", "failed", "failed"] })));
+    expect(f.hataTuru).toBe("saglayici");
+    const n = await gorselUret({ gorsel: "haber-1", item: ITEM }, secenek([], sahteHf({ durumlar: ["nsfw", "nsfw", "nsfw"] })));
+    expect(n.hataTuru).toBe("icerik");
+  });
+
+  it("denetim (Anthropic) çalışmazsa → denetim", async () => {
+    const o = { ...secenek([]), olustur: async () => { throw new Error("overloaded_error"); } };
+    const y = await gorselUret({ gorsel: "haber-4", item: ITEM }, o);
+    expect(y.sonuc).toBe("KALDI");
+    expect(y.hataTuru).toBe("denetim");
+  });
+
+  it("süre dolmuşsa → sure", async () => {
+    const y = await gorselUret({ gorsel: "haber-1", item: ITEM }, { ...secenek([temiz("x")]), sonZaman: Date.now() - 1 });
+    expect(y.hataTuru).toBe("sure");
+  });
+
+  it("bir deneme denetimden döndüyse sonraki altyapı hatası içeriği örtmez", async () => {
+    // 1. deneme konu dışı (içerik), 2. ve 3. denemede denetim çöker → en az bir gerçek denetim var → icerik
+    let n = 0;
+    const base = secenek([]);
+    const o: GorselSecenek = { ...base, olustur: async () => {
+      n += 1;
+      if (n > 1) throw new Error("overloaded_error");
+      return { stop_reason: "tool_use", usage: { input_tokens: 1, output_tokens: 1 },
+        content: [{ type: "tool_use", id: "t", name: "submit_denetim", input: temiz("toy", { konuyla_ilgili: false }) }] } as unknown as Anthropic.Message;
+    } };
+    const y = await gorselUret({ gorsel: "haber-1", item: ITEM }, o);
+    expect(y.hataTuru).toBe("icerik");
+  });
+
+  it("hataTuruBul: aşama ve durum sınıflandırması", () => {
+    expect(hataTuruBul(new HfHata("Higgsfield HTTP 401: x", true, 401), "uretim")).toBe("kimlik");
+    expect(hataTuruBul(new TypeError("fetch failed"), "uretim")).toBe("saglayici");
+    expect(hataTuruBul(new Error("sharp bozuk"), "png")).toBe("diger");
+    expect(hataTuruBul(new HfHata("Higgsfield zaman aşımı istek=r1"), "uretim")).toBe("sure");
+    // kredi deseni yalnız Higgsfield HTTP yanıtına uygulanır (denetim metnindeki "credit" sözcüğü kredi sayılmaz)
+    expect(hataTuruBul(new Error("credit balance is too low"), "denetim")).toBe("denetim");
   });
 });
 
