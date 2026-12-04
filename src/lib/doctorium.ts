@@ -212,7 +212,7 @@ export { SECTOR_CATEGORIES, categoryLabel } from "./doctorium-labels";
 // sözleşme testi (doctorium-filtreler) iki listeyi de hizada tutar.
 // 2026-08-24: "sgk" eklendi (GSS GM duyuruları doğrudan kaynaktan — ingestSgkGss).
 export const SECTOR_SOURCE_SCOPES: Record<"ulusal" | "uluslararasi", string[]> = {
-  ulusal: ["ttb", "ohsad", "sgk", "titck-recalls", "istabip", "klimik", "tjod", "tatd", "tgd-gastro", "tgcd"],
+  ulusal: ["ttb", "ohsad", "sgk", "titck-recalls", "titck-duyuru", "osym", "turkmsic", "istabip", "klimik", "tjod", "tatd", "tgd-gastro", "tgcd"],
   uluslararasi: ["who", "medscape", "medicalxpress"],
 };
 

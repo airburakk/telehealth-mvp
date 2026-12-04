@@ -36,6 +36,7 @@ import { needsTitleTranslation } from "./news-language";
 import { archivedRssKey, legacyRssKey, normalizeArticleUrl, rssExternalId } from "./rss-twins";
 import { extractDocumentText } from "./document-text";
 import { fetchTitckRecallItems, TITCK_RECALL_SOURCE } from "./titck-recalls";
+import { fetchOfficialNotices, OFFICIAL_NOTICE_SOURCES, type OfficialNoticeSource } from "./doctorium-official-notices";
 
 // 2026-11-08 recheck: TİTCK now provides /recallAnnouncementFeeds (RSS 2.0).
 // The historical no-feed findings above apply to the old endpoints, not this feed.
@@ -288,6 +289,41 @@ async function upsertArticle(a: {
     },
   });
   return true;
+}
+
+/**
+ * Official list adapters share the existing NewsArticle writer. Source/external ID
+ * is stable; the URL check also catches an earlier manually entered record.
+ */
+export async function ingestOfficialNotices(source: OfficialNoticeSource, opts?: IngestOpts): Promise<[number, number]> {
+  const items = await fetchOfficialNotices(source);
+  const def = OFFICIAL_NOTICE_SOURCES[source];
+  let created = 0;
+  for (const item of items) {
+    const alias = new URL(item.url);
+    alias.hostname = alias.hostname.replace(/^www\./, "");
+    const urls = [item.url, alias.href, item.url + "/", alias.href + "/"];
+    if (source === "titck-duyuru" && /^\d+$/.test(item.id)) {
+      // The older official recall reader uses numeric detail links; don't duplicate its records.
+      urls.push("https://www.titck.gov.tr/duyuru/" + item.id, "https://titck.gov.tr/duyuru/" + item.id);
+    }
+    const existing = await db.newsArticle.findFirst({ where: { url: { in: urls } }, select: { id: true } });
+    if (existing) continue;
+    try {
+      if (await upsertArticle({
+        source, externalId: item.id, module: "sektorel", category: def.category,
+        kind: "haber", title: item.title, sourceName: def.name, url: item.url,
+        publishedAt: item.publishedAt, summary: item.summary,
+      }, opts?.dryRun)) {
+        created++;
+        opts?.onItem?.("[" + def.name + "] " + item.title);
+      }
+    } catch (e) {
+      // Another run may have inserted the same source/article after the read.
+      if (!(typeof e === "object" && e !== null && "code" in e && e.code === "P2002")) throw e;
+    }
+  }
+  return [items.length, created];
 }
 
 // ── Haber görseli (v6.99.2 — kullanıcı isteği 2026-08-16) ───────────────────
