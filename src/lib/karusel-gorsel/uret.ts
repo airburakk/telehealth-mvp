@@ -3,7 +3,8 @@
 // n8n 6 haberi sırayla, kapağı EN SON çağırır ve geçen görsellerin `kahramanNesne`'sini sonraki çağrıya `kullanilan`
 // olarak verir (v4.3 tekrar engeli). Satır (`satir`) = gorsel.py QA-gorsel.json `gorseller[]` öğesi BİREBİR şema —
 // kart'taki kalite_kapisi.py `_kabul_edilen_gorsel` bunu okur: GEÇTİ için TAM BİR geçen deneme + sha256 = dönen PNG.
-// İnsan onayı YOK (👤 15.11): 3 denemede geçmezse `sonuc: KALDI`, `png: null` → gün KALDI (fail-closed, yedek kütüphane yok).
+// İnsan onayı YOK (👤 15.11): 3 denemede geçmezse `sonuc: KALDI`, `png: null`, `yedekGerekli: true` → n8n yuvayı kart
+// `POST /karusel/yedek` ile onaylı kütüphaneden doldurur (2026-12-04; denetimsiz AI görseli ASLA yedek olmaz).
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { denetimGecti, denetle, type Denetim, type Olustur } from "./denetim";

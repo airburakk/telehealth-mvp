@@ -88,11 +88,11 @@ class Kapi(unittest.TestCase):
     def tearDown(self):
         self._t.cleanup()
 
-    def karar(self):
-        return kk.degerlendir(self.gun, self.kart, self.ed)
+    def karar(self, **k):
+        return kk.degerlendir(self.gun, self.kart, self.ed, **k)
 
-    def kaldi(self, parca):
-        r = self.karar()
+    def kaldi(self, parca, **k):
+        r = self.karar(**k)
         self.assertEqual(r['karar'], 'KALDI')
         self.assertIsNone(r['muhur'])
         self.assertTrue(any(parca in s for s in r['sorunlar']), r['sorunlar'])
@@ -131,15 +131,33 @@ class Kapi(unittest.TestCase):
         jdegis(self.gun / 'QA-gorsel.json', lambda d: d['gorseller'][0].update(sonuc='KALDI'))
         self.kaldi('kapak: görsel denetimden geçmedi')
 
-    def test_onaysiz_yedek_gecmez_onayli_yedek_gecer(self):
+    def _yedek_koy(self, **alan):
         b = (self.gun / 'gorseller' / 'kapak.png').read_bytes()
-        yedek = {'gorsel': 'kapak', 'sonuc': 'KALDI', 'yedekGerekli': True, 'yedek': {'onayli': False, 'sha256': sha(b)}}
-        jdegis(self.gun / 'QA-gorsel.json', lambda d: d['gorseller'].__setitem__(0, copy.deepcopy(yedek)))
-        self.kaldi('kapak: görsel denetimden geçmedi')
-        yedek['yedek']['onayli'] = True
-        jdegis(self.gun / 'QA-gorsel.json', lambda d: d['gorseller'].__setitem__(0, yedek))
-        r = self.karar()
+        y = {'kaynak': 'kutuphane', 'id': 'kut-genel-01', 'onayli': True, 'sha256': sha(b), **alan}
+        jdegis(self.gun / 'QA-gorsel.json', lambda d: d['gorseller'].__setitem__(
+            0, {'gorsel': 'kapak', 'sonuc': 'KALDI', 'yedekGerekli': True, 'denemeler': [], 'yedek': y}))
+        return sha(b)
+
+    def test_onaysiz_yedek_gecmez_onayli_kutuphane_yedegi_gecer(self):
+        s = self._yedek_koy(onayli=False)
+        self.kaldi('kapak: görsel denetimden geçmedi', kutuphane=frozenset({s}))
+        self._yedek_koy()
+        r = self.karar(kutuphane=frozenset({s}))
         self.assertEqual((r['karar'], r['yedekGorseller']), ('GECTI', ['kapak']), r['sorunlar'])
+
+    def test_onayli_beyani_manifestte_olmayan_hashi_gecirmez(self):
+        # v1 açığı: kayıt kendini "onayli" ilan edince geçiyordu. Artık hash onaylı kütüphanede olmalı.
+        self._yedek_koy()
+        self.kaldi('kapak: görsel denetimden geçmedi', kutuphane=frozenset({'0' * 64}))
+
+    def test_kutuphane_disi_kaynak_reddedilir(self):
+        s = self._yedek_koy(kaynak='arsiv')
+        self.kaldi('kapak: görsel denetimden geçmedi', kutuphane=frozenset({s}))
+
+    def test_gercek_manifest_okunur_ve_50_hash_tasir(self):
+        h = kk.kutuphane_shalari()
+        self.assertEqual(len(h), 50)
+        self.assertEqual(kk.kutuphane_shalari(Path(self.gun) / 'yok.json'), frozenset())
 
     def test_cizim_baska_editoryalle(self):
         jdegis(self.kart / 'QA.json', lambda d: d.update(editorialSha256='f' * 64))
