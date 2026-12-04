@@ -6,7 +6,7 @@ import { shelfTabsFor } from '@/lib/doctorium-shelf';
 describe('published social editorial catalogue', () => {
   it('has unique, ordered publications and only the canonical Doctorium X source', () => {
     expect(new Set(SOCIAL_ARTICLES.map(a => a.id)).size).toBe(SOCIAL_ARTICLES.length);
-    expect(SOCIAL_ARTICLES.map(a => a.id)).toEqual(["2126359077898871058","2123854771664589052","2121351854303125721","2118778665580265782","2116184651236557217","2113654287687451110"]);
+    expect(SOCIAL_ARTICLES.map(a => a.id)).toEqual(["2128845907042922595","2126359077898871058","2123854771664589052","2121351854303125721","2118778665580265782","2116184651236557217","2113654287687451110"]);
     expect(SOCIAL_ARTICLES_TITLE).toBe('Sosyal medyada yayımlanan yazılar');
     for (const a of SOCIAL_ARTICLES) {
       expect(a.coverSrc).toBe(`/doctorium-social/article-cover-${a.id}.jpg`);
@@ -21,8 +21,10 @@ describe('published social editorial catalogue', () => {
     expect(SOCIAL_ARTICLES.map(a => a.publishedAt)).toEqual(SOCIAL_ARTICLES.map(a => a.publishedAt).sort().reverse());
   });
   it('uses Turkey publication dates, including the after-midnight Article', () => {
-    expect(socialArticleDate(SOCIAL_ARTICLES[2].publishedAt)).toBe('14 Kasım 2026');
-    expect(socialArticleDate(SOCIAL_ARTICLES[3].publishedAt)).toBe('6 Kasım 2026');
+    const dateFor = (id: string) => socialArticleDate(SOCIAL_ARTICLES.find(item => item.id === id)!.publishedAt);
+    expect(dateFor('2128845907042922595')).toBe('4 Aralık 2026');
+    expect(dateFor('2121351854303125721')).toBe('14 Kasım 2026');
+    expect(dateFor('2118778665580265782')).toBe('6 Kasım 2026');
   });
   it('adds the same source feed to all supported audience shelves without altering DB modules', () => {
     for (const a of ['VERIFIED', 'TRIAL', 'STUDENT', null] as const) {
