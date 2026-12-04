@@ -29,10 +29,10 @@ function minuteOfDay(schedule: string): number {
 }
 
 describe("vercel.json ↔ CRON_SCHEDULES", () => {
-  it("yol ve zamanlama birebir aynı (onüç cron; 2026-10-10 rubrik-hatirlatma)", () => {
+  it("yol ve zamanlama birebir aynı", () => {
     const fromVercel = Object.fromEntries(vercel.crons.map((c) => [c.path, c.schedule]));
     expect(fromVercel).toEqual(CRON_SCHEDULES);
-    expect(Object.keys(CRON_SCHEDULES)).toHaveLength(14);
+    expect(Object.keys(CRON_SCHEDULES)).toHaveLength(16);
   });
 
   it("her cron yolunun rota dosyası var, cronGate kullanır, maxDuration bildirir", () => {
@@ -51,7 +51,7 @@ describe("vercel.json ↔ CRON_SCHEDULES", () => {
     const digest = minuteOfDay(CRON_SCHEDULES["/api/cron/daily-digest"]);
     for (const p of [
       "/api/cron/ingest-doctorium", "/api/cron/ingest-hukuk", "/api/cron/ingest-dernekler",
-      "/api/cron/translate-news", "/api/cron/ingest-europepmc", "/api/cron/ingest-doaj",
+      "/api/cron/translate-news", "/api/cron/ingest-europepmc", "/api/cron/ingest-doaj", "/api/cron/ingest-official-notices",
       "/api/cron/generate-ai-summaries",
     ]) {
       const t = minuteOfDay(CRON_SCHEDULES[p]);
@@ -106,6 +106,10 @@ describe("vercel.json ↔ CRON_SCHEDULES", () => {
 
   it("SIRA: Post baskısı (daily-digest) generate-ai-summaries'in EN KÖTÜ bitişinden sonra başlar", () => {
     expect(worstEndSec("/api/cron/generate-ai-summaries")).toBeLessThanOrEqual(startSec("/api/cron/daily-digest"));
+  });
+
+  it("akşam duyuru taraması 18.00 TR bildiriminden önce biter", () => {
+    expect(worstEndSec("/api/cron/refresh-official-notices")).toBeLessThan(15 * 60 * 60);
   });
 
   it("hasta hatırlatması insanca saatte (08:00–18:00 TR) — kullanıcı kararı 10:00 TR", () => {
