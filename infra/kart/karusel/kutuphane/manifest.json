@@ -1,0 +1,748 @@
+{
+ "kind": "karusel-yedek-kutuphane",
+ "surum": "kutuphane-v1-2026-12-03",
+ "stil": "marka-yesili-v2 (2026-12-04; istem_kur.py)",
+ "onay": "2026-12-04",
+ "not": "Kullanıcı göz onaylı 50 görsel. PNG'ler repoda DEĞİL: sunucuda /varlik/kutuphane/<id>.png (kart-varlik volume). Bu dosya değişirse kalite kapısı da yeni hash'leri kabul eder — yalnız onaylı görselle güncelle.",
+ "ogeler": [
+  {
+   "id": "kut-genel-01",
+   "grup": "genel",
+   "kategoriler": [
+    "*"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Beyaz masada stetoskop, arkada aydınlık muayene odası",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "5a703ec43ab0782a2d2cc685844ba9c259c52c054d2f351ad69e8b93a82ccd31"
+  },
+  {
+   "id": "kut-genel-02",
+   "grup": "genel",
+   "kategoriler": [
+    "*"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Mermer kaide üzerinde anatomik kalp maketi",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "eccc9651bb2f487761dbbe1b3eef00bfde7ddc551a0af1fe75500f90cc36e5c1"
+  },
+  {
+   "id": "kut-genel-03",
+   "grup": "genel",
+   "kategoriler": [
+    "*"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Masada pirinç Asklepios asası heykelciği (yılanlı tıp sembolü)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "4d4b221c210b65c63bb07aaffa2301e82e3a3699964419c366cae0a66292897d"
+  },
+  {
+   "id": "kut-genel-04",
+   "grup": "genel",
+   "kategoriler": [
+    "*"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Aydınlık, boş hastane koridoru (geniş plan)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "4aab454cdf5d344a5c487a9f20cab79a54cc14bec1aab5634cafc121efb75bff"
+  },
+  {
+   "id": "kut-genel-05",
+   "grup": "genel",
+   "kategoriler": [
+    "*"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Yeni serilmiş hasta yatağı, pencere ışığı",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "a5756b7f8f3b5dc692876aa3dcd5227e597efd803fcb22205e3408287eab439b"
+  },
+  {
+   "id": "kut-genel-06",
+   "grup": "genel",
+   "kategoriler": [
+    "*"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Dijital olmayan cam termometre ve tansiyon aleti",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "771b5befddc48c346c84cd8b53aaae71748e7974791c9ef95f0b632dfe121bfc"
+  },
+  {
+   "id": "kut-genel-07",
+   "grup": "genel",
+   "kategoriler": [
+    "*"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Cam kapaklı ilaç dolabı, düzenli raflar (etiketsiz)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "a33096f8f4ee8ed21ae2d09708ca9e0e20adef8bb859299bd5294975ba48f81e"
+  },
+  {
+   "id": "kut-genel-08",
+   "grup": "genel",
+   "kategoriler": [
+    "*"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Aydınlık poliklinik bekleme salonu (geniş plan)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "5e2d05bd425e8c7388094a8813b498045f602dddc2519a87d44e3c6fe891ebda"
+  },
+  {
+   "id": "kut-arastirma-01",
+   "grup": "arastirma",
+   "kategoriler": [
+    "Akademik"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Tıp kütüphanesi: sırtı yazısız ciltli dergiler raflarda",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "1bcb7221519f7d6fa3f311957d6ce64be8ecacab24775caf2764401250030710"
+  },
+  {
+   "id": "kut-arastirma-02",
+   "grup": "arastirma",
+   "kategoriler": [
+    "Akademik"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Okuma lambası altında açık kitap (sayfalar boş)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "08b6ad2c427b3278e9faff2b22cbddcfba8fbd6b4aa5287a07dfc98efff661cb"
+  },
+  {
+   "id": "kut-arastirma-03",
+   "grup": "arastirma",
+   "kategoriler": [
+    "Akademik"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Cam/şeffaf DNA çift sarmal maketi laboratuvar tezgâhında",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "cda1d8696372e05c874a35475b6e7e877ab55511c37ba62e9fcc1590537517dc"
+  },
+  {
+   "id": "kut-arastirma-04",
+   "grup": "arastirma",
+   "kategoriler": [
+    "Akademik"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Işık mikroskobu ve lam",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "f5e927c3680c68fec8690a8426e535a7759ba049efd344dbb95decc279efd461"
+  },
+  {
+   "id": "kut-arastirma-05",
+   "grup": "arastirma",
+   "kategoriler": [
+    "Akademik"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Çok kuyucuklu plak ve pipet ucu",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "864332bcefd81005adf0b2a0fb55a4bb4ee78784768dc5a88a5053d3aca91ca0"
+  },
+  {
+   "id": "kut-arastirma-06",
+   "grup": "arastirma",
+   "kategoriler": [
+    "Akademik"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Sessiz tıp kütüphanesi okuma salonu (geniş plan)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "1090fdcfc964ae4ac3b1515183af7234aeaf8e895c8eae59d2d114e871747f96"
+  },
+  {
+   "id": "kut-arastirma-07",
+   "grup": "arastirma",
+   "kategoriler": [
+    "Akademik"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Üst üste ciltli dergiler ve büyüteç (yazı okunmaz)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "d34405a1227ed9ba9746fbbccb0a9a33458797c53af1e1462596ac788517b3ec"
+  },
+  {
+   "id": "kut-arastirma-08",
+   "grup": "arastirma",
+   "kategoriler": [
+    "Akademik"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Dondurucu tüp kutusu ve kriyo eldiven",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "ede1fc7065a71856437cf1b50b207a4b10a5e60ca85fce5c4f970c509f13e1b8"
+  },
+  {
+   "id": "kut-ilac-01",
+   "grup": "ilac",
+   "kategoriler": [
+    "İlaç & Cihaz",
+    "Klinik araştırma"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Etiketsiz beyaz ilaç kutuları, düzgün dizilmiş",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "331093e1e9d5b0dc94c8d29ae25d158e467cb667fb6b3ea13b8302794e426b03"
+  },
+  {
+   "id": "kut-ilac-02",
+   "grup": "ilac",
+   "kategoriler": [
+    "İlaç & Cihaz",
+    "Klinik araştırma"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Yazısız blister ambalaj ve kapsüller",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "85e08f47219829b9f1d4ef18f734b85798262cc06cadda9ea6bf7bbc2749d74f"
+  },
+  {
+   "id": "kut-ilac-03",
+   "grup": "ilac",
+   "kategoriler": [
+    "İlaç & Cihaz",
+    "Klinik araştırma"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Asklepios asası heykelciği yanında cam şişeler",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "c11f112687c4b7ee5b8ef3ddd7f77ea609d3df3690b59030b64b5c7571dea9c6"
+  },
+  {
+   "id": "kut-ilac-04",
+   "grup": "ilac",
+   "kategoriler": [
+    "İlaç & Cihaz",
+    "Klinik araştırma"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Farmasötik laboratuvar: erlenler ve beherler",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "2ec382c961a4ae62c9b794ad9dff8f962c688aa200d19381549e157f265ea295"
+  },
+  {
+   "id": "kut-ilac-05",
+   "grup": "ilac",
+   "kategoriler": [
+    "İlaç & Cihaz",
+    "Klinik araştırma"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Rafta kehribar renkli flakonlar (etiketsiz)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "784bb6b810828de58d759cf1c00582d4fa0aac388a6fc750a25441f20b90dd5d"
+  },
+  {
+   "id": "kut-ilac-06",
+   "grup": "ilac",
+   "kategoriler": [
+    "İlaç & Cihaz",
+    "Klinik araştırma"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Steril tepside enjektör ve flakon",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "809ac200409e92c30026ed6a77913e06864ab979aa237dd0b6e724e6930064ac"
+  },
+  {
+   "id": "kut-ilac-07",
+   "grup": "ilac",
+   "kategoriler": [
+    "İlaç & Cihaz",
+    "Klinik araştırma"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Haftalık ilaç düzenleyici",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "a2421ad27090040e04633a409ccdb6a47ce255bf2acb4a30f08203ac5b7698ec"
+  },
+  {
+   "id": "kut-ilac-08",
+   "grup": "ilac",
+   "kategoriler": [
+    "İlaç & Cihaz",
+    "Klinik araştırma"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Temiz oda üretim hattı (geniş plan, insansız)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "62a6d87998cac09e5db1f917a7479eec07cd08f72f10d548539963f60c5cafb7"
+  },
+  {
+   "id": "kut-haber-01",
+   "grup": "haber",
+   "kategoriler": [
+    "Sektörel",
+    "Haber"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Katlanmış gazete, sayfalarda okunur yazı yok",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "b8a67335570521b1d44ad23b1c179f2d5da55cf7525dbdac6624a66818d89154"
+  },
+  {
+   "id": "kut-haber-02",
+   "grup": "haber",
+   "kategoriler": [
+    "Sektörel",
+    "Haber"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Yeşil mühürlü kâğıt zarflar destesi",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "24b5beee8c3ba2fed33cd2060322a7112a341816c9e26de929d8bf89821d4a6b"
+  },
+  {
+   "id": "kut-haber-03",
+   "grup": "haber",
+   "kategoriler": [
+    "Sektörel",
+    "Haber"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Seramik zarf heykelciği (e-posta simgesi)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "b12bae548d68d6d970bd2dd5f2e771678f84e16242b49c3200fe08956667c946"
+  },
+  {
+   "id": "kut-haber-04",
+   "grup": "haber",
+   "kategoriler": [
+    "Sektörel",
+    "Haber"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Masada kapalı dizüstü ve zarf",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "38a22cca027f08eca0d8db8dce6d9670582cb00fd5d80ab37a4c566dd4d3db30"
+  },
+  {
+   "id": "kut-haber-05",
+   "grup": "haber",
+   "kategoriler": [
+    "Sektörel",
+    "Haber"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Basın toplantısı salonu, boş kürsü ve mikrofon (logo yok)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "62a235d38c6c1e60abf8ffb7655f682d55f983d4959bb5efcd80bbed49af55aa"
+  },
+  {
+   "id": "kut-haber-06",
+   "grup": "haber",
+   "kategoriler": [
+    "Sektörel",
+    "Haber"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Gazete ve stetoskop birlikte",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "8fc948d8d7cd2c1535bdf334bd5877f323b1d88972f14944bbe0b0d578bf296e"
+  },
+  {
+   "id": "kut-mevzuat-01",
+   "grup": "mevzuat",
+   "kategoriler": [
+    "Mevzuat"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Üniversite hastanesi toplantı salonu, kapalı dosya",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "7a05365815178449f9f6005804b305882ed50dc92727317f36515586a4e7654a"
+  },
+  {
+   "id": "kut-mevzuat-02",
+   "grup": "mevzuat",
+   "kategoriler": [
+    "Mevzuat"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Yeşil kurdeleli kapalı dosyalar",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "d867abfa48c2a441341ad34600c1fdd67afd5d3e54cbfb0b20ad7297d25cabff"
+  },
+  {
+   "id": "kut-mevzuat-03",
+   "grup": "mevzuat",
+   "kategoriler": [
+    "Mevzuat"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Sırtı yazısız ciltli kanun mecmuaları",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "34ca5db2a39abfe1a8477c98953808f50d0e15900fb2184f1e5cfd8333066651"
+  },
+  {
+   "id": "kut-mevzuat-04",
+   "grup": "mevzuat",
+   "kategoriler": [
+    "Mevzuat"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Dolma kalem ve boş kâğıt",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "368676fea96d6d26e3e7fc0c2385b6b822fe0693e0115a04ea0be233d280715f"
+  },
+  {
+   "id": "kut-mevzuat-05",
+   "grup": "mevzuat",
+   "kategoriler": [
+    "Mevzuat"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Kurumsal toplantı masası ve stetoskop",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "c133933591603933a16ceabf6d9aa0716bf5cfe502684d5279a84a3906cfb33e"
+  },
+  {
+   "id": "kut-hukuk-01",
+   "grup": "hukuk",
+   "kategoriler": [
+    "İçtihat",
+    "Doktrin",
+    "Sağlık Hukuku"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Adalet terazisi ve stetoskop",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "72bacfd027fbea9a6a48315a3f449c5ba5b256464d211a79f7d8dc1c9e714ba2"
+  },
+  {
+   "id": "kut-hukuk-02",
+   "grup": "hukuk",
+   "kategoriler": [
+    "İçtihat",
+    "Doktrin",
+    "Sağlık Hukuku"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Tokmak ve Asklepios asası heykelciği",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "30948cba7fd8ae4f29d3719cb10580311550869e7ceedb7302a8e834ce4abefa"
+  },
+  {
+   "id": "kut-hukuk-03",
+   "grup": "hukuk",
+   "kategoriler": [
+    "İçtihat",
+    "Doktrin",
+    "Sağlık Hukuku"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Hukuk kitapları üzerinde anatomik kalp maketi",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "b3d062aaa7c307764d007f9799b399fd778a30b427c415369b3a3769a6a0f8de"
+  },
+  {
+   "id": "kut-hukuk-04",
+   "grup": "hukuk",
+   "kategoriler": [
+    "İçtihat",
+    "Doktrin",
+    "Sağlık Hukuku"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Boş mahkeme salonu (geniş plan)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "b6b88e84277f770cb134a6346318066f07ee3513a95e9c4cb1dee4e2a0a18475"
+  },
+  {
+   "id": "kut-hukuk-05",
+   "grup": "hukuk",
+   "kategoriler": [
+    "İçtihat",
+    "Doktrin",
+    "Sağlık Hukuku"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Terazi kefelerinde kapsüller",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "55f7aa060a802a72871b500c0fe0121afe25891f83a072bc5a9567900c954789"
+  },
+  {
+   "id": "kut-hukuk-06",
+   "grup": "hukuk",
+   "kategoriler": [
+    "İçtihat",
+    "Doktrin",
+    "Sağlık Hukuku"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Kapalı hasta dosyası üzerinde tokmak",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "33fc12b64de6795ba89031da6c0a185f54682ac32093581ddbf91e13d70e593f"
+  },
+  {
+   "id": "kut-hukuk-07",
+   "grup": "hukuk",
+   "kategoriler": [
+    "İçtihat",
+    "Doktrin",
+    "Sağlık Hukuku"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Hastane toplantı odasında adalet terazisi",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "507d7f14b974c2749e377f50ae58b6881ee2cbb437b88b484c97148a57e5d4c5"
+  },
+  {
+   "id": "kut-kongre-01",
+   "grup": "kongre",
+   "kategoriler": [
+    "Etkinlik",
+    "Kongre"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Boş kongre salonu, sahne ve koltuklar (geniş plan)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "04483fa4211177e67d9e8d00159286a199863638528dc54af51ba592697a9db1"
+  },
+  {
+   "id": "kut-kongre-02",
+   "grup": "kongre",
+   "kategoriler": [
+    "Etkinlik",
+    "Kongre"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Yazısız yaka kartları ve askılar",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "6775040371508cd2bc7cb3eec4e9b4586a9c596dfe487db2dd00c0a1106bc125"
+  },
+  {
+   "id": "kut-kongre-03",
+   "grup": "kongre",
+   "kategoriler": [
+    "Etkinlik",
+    "Kongre"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Kürsü ve mikrofon, salon bulanık arkada",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "c1b931c3dcc78ea7096b9c509912d522679edc5714afced4390e3a05c736c582"
+  },
+  {
+   "id": "kut-kongre-04",
+   "grup": "kongre",
+   "kategoriler": [
+    "Etkinlik",
+    "Kongre"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Kahve arası masası",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "4bf047b9ba0c8e0ecfb79c93de6067aa49221385b036aaa9e43191cb42bc6f0b"
+  },
+  {
+   "id": "kut-kongre-05",
+   "grup": "kongre",
+   "kategoriler": [
+    "Etkinlik",
+    "Kongre"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Koridorda boş poster panoları",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "e98ab1b46bf5d7811ad30bf915209ecbd74e7f457841521295b3d7153efb4d66"
+  },
+  {
+   "id": "kut-ogrenci-01",
+   "grup": "ogrenci",
+   "kategoriler": [
+    "Kariyer",
+    "TUS",
+    "Öğrenci"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Ders kitapları yanında anatomik maket",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "122b8286345b9eb117df5853bd103948d12bd50649e80189dc7773711d073999"
+  },
+  {
+   "id": "kut-ogrenci-02",
+   "grup": "ogrenci",
+   "kategoriler": [
+    "Kariyer",
+    "TUS",
+    "Öğrenci"
+   ],
+   "kapagaUygun": false,
+   "tarif": "Askıda beyaz önlük ve stetoskop",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "2f85987b578fc44f396a22c05a65bc5854d14eab13ae945483d5adb1473c6a6d"
+  },
+  {
+   "id": "kut-ogrenci-03",
+   "grup": "ogrenci",
+   "kategoriler": [
+    "Kariyer",
+    "TUS",
+    "Öğrenci"
+   ],
+   "kapagaUygun": true,
+   "tarif": "Tıp fakültesi amfisi (geniş plan, insansız)",
+   "boyut": [
+    1376,
+    768
+   ],
+   "sha256": "269552c56e43e2bfa4b159d72d8b44e430d7427f7afba9c3c5c84c2e76cd4692"
+  }
+ ]
+}

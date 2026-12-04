@@ -30,6 +30,7 @@ import * as carousel from "./lib/social-carousel.mjs";
 import { createRubrikYayin } from "./lib/rubrik-yayin.mjs";
 import { createKarusel } from "./lib/karusel-v3.mjs";
 import { createKaruselEditoryal } from "./lib/karusel-editoryal.mjs";
+import { createKaruselYedek } from "./lib/karusel-yedek.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TOKEN = process.env.SOCIAL_DIGEST_TOKEN ?? "";
@@ -189,8 +190,18 @@ const karuselEditoryal = createKaruselEditoryal({
   log: (m) => console.log(`[kart] ${m}`),
 });
 
+// Karusel YEDEK görsel ucu (2026-12-04, kütüphane bağlama planı adım 1): POST /karusel/yedek · GET /karusel/yedek/durum — onaylı
+// 50 görsellik kütüphaneden deterministik seçim; ücretli çağrı YOK, yayın YOK. PNG'ler /varlik/kutuphane (salt okunur volume);
+// klasör yoksa POST 503 + durum ucu "eksik" listesi verir — mevcut uçlar etkilenmez.
+const karuselYedek = createKaruselYedek({
+  token: TOKEN,
+  kutuphaneDir: process.env.KARUSEL_KUTUPHANE_DIR ?? "/varlik/kutuphane",
+  log: (m) => console.log(`[kart] ${m}`),
+});
+
 http.createServer(async (req, res) => {
   if (req.url === "/saglik") { res.writeHead(200); return res.end("ok"); }
+  if (await karuselYedek.handle(req, res)) return;
   if (await karuselEditoryal.handle(req, res)) return;
   if (await karusel.handle(req, res)) return;
   if (await rubrik.handle(req, res)) return;
