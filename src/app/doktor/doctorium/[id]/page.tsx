@@ -13,6 +13,7 @@ import { branchColor } from "@/lib/branch-visuals";
 import { extractKeywords, extractLawRefs } from "@/lib/hukuk-keywords";
 import { CoverArt } from "../CoverArt";
 import { AcademicSummaryBlock } from "../AcademicSummaryBlock";
+import { sgk202647EffectiveCorrection } from "@/lib/doctorium-sgk-effective-date";
 import {
   ArrowLeft, ExternalLink, AlertTriangle, ListChecks,
   ScrollText, Users, CalendarCheck, FileText,
@@ -45,6 +46,7 @@ export default async function DoctoriumArticlePage({ params }: { params: Promise
   const isDoktrin = item.category === "doktrin";
   const summary = isAcademic ? await ensureClinicalSummary(id) : null;
   const reg = isAcademic || isIctihat || isDoktrin ? null : await ensureRegulationSummary(id);
+  const sgkEffective = sgk202647EffectiveCorrection(item, reg?.state === "ok" ? reg.data.effective : undefined);
 
   // Üst raf detayda da SABİT (kullanıcı isteği 2026-08-18): içeriğe girince raf kaybolup
   // bağlam kopuyordu. Aktif sekme = içeriğin modülü (yol işareti). (Eski puan rozeti hesabı
@@ -151,7 +153,12 @@ export default async function DoctoriumArticlePage({ params }: { params: Promise
               <h3 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--c-ink-3)]">
                 <CalendarCheck size={13} /> Yürürlük
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--c-ink-2)]">{reg.data.effective}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--c-ink-2)]">
+                {sgkEffective?.label ?? reg.data.effective}
+                {sgkEffective?.evidenceUrl && (
+                  <> · <a href={sgkEffective.evidenceUrl} target="_blank" rel="noreferrer" className="underline">Resmî PDF</a></>
+                )}
+              </p>
             </div>
           </div>
 

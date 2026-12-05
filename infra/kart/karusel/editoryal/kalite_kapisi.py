@@ -27,7 +27,10 @@ GORSEL_ADLARI = ['kapak'] + [f'haber-{i}' for i in range(1, 7)]
 KART_ADLARI = [f'{i:02d}.png' for i in range(1, 9)]
 KART_BOYUT = (1080, 1350)
 KAPANIS_TAMAM = "ana kopya piksel hash'i birebir tuttu"
-SURUM = 'kalite-kapisi-v1'
+SURUM = 'kalite-kapisi-v2'
+# Yedek görsel (2026-12-04): yalnız onaylı kütüphanenin hash'i kabul edilir. Kayıttaki `onayli: true` BEYANI yetmez — v1 bunu
+# denetlemiyordu. Manifest kart servisiyle ORTAK dosya (lib/karusel-yedek.mjs). Arşiv kaynağı (Faz 2) henüz yok → reddedilir.
+KUTUPHANE_MANIFEST = Path(__file__).resolve().parent.parent / 'kutuphane' / 'manifest.json'
 
 
 def sha(b: bytes) -> str:
@@ -52,18 +55,29 @@ def _oku(p: Path):
         return None
 
 
-def _kabul_edilen_gorsel(g: dict) -> tuple[bool, str | None, bool]:
-    """(geçti mi, kabul edilen sha256, yedek mi). Üretim biçimi (gorsel.py) + MCP denemelerinin düz biçimi."""
+def kutuphane_shalari(yol: Path = KUTUPHANE_MANIFEST) -> frozenset[str]:
+    """Onaylı kütüphanenin sha256 kümesi. Manifest okunamazsa BOŞ küme → hiçbir yedek geçmez (fail-closed)."""
+    m = _oku(yol) or {}
+    if m.get('kind') != 'karusel-yedek-kutuphane':
+        return frozenset()
+    return frozenset(o['sha256'] for o in m.get('ogeler', []) if isinstance(o, dict) and isinstance(o.get('sha256'), str))
+
+
+def _kabul_edilen_gorsel(g: dict, kutuphane: frozenset[str] | None = None) -> tuple[bool, str | None, bool]:
+    """(geçti mi, kabul edilen sha256, yedek mi). Üretim biçimi (gorsel.py) + MCP denemelerinin düz biçimi.
+    Yedek yalnız `kaynak: kutuphane` + onaylı + hash manifestte ise geçer."""
     if 'sonuc' in g:
         if g.get('yedekGerekli'):
             y = g.get('yedek') or {}
-            return bool(y.get('onayli') and y.get('sha256')), y.get('sha256'), True
+            havuz = kutuphane_shalari() if kutuphane is None else kutuphane
+            s = y.get('sha256')
+            return bool(y.get('onayli') and y.get('kaynak') == 'kutuphane' and s and s in havuz), s, True
         gecen = [d for d in g.get('denemeler', []) if d.get('gecti')]
         return g['sonuc'] == 'GECTI' and len(gecen) == 1, (gecen[0].get('sha256') if gecen else None), False
     return bool(g.get('gecti')), g.get('sha256'), False
 
 
-def degerlendir(gun_dir: Path, kart_dir: Path, edition_path: Path) -> dict:
+def degerlendir(gun_dir: Path, kart_dir: Path, edition_path: Path, kutuphane: frozenset[str] | None = None) -> dict:
     sorunlar: list[str] = []
     k = lambda kosul, mesaj: kosul or sorunlar.append(mesaj)  # noqa: E731
 
@@ -118,9 +132,10 @@ def degerlendir(gun_dir: Path, kart_dir: Path, edition_path: Path) -> dict:
     k(sorted(gkayit) == sorted(GORSEL_ADLARI), f'görsel kaydı 7/7 değil ({len(gkayit)})')
     kabul_sha: dict[str, str | None] = {}
     yedekler = []
+    havuz = kutuphane_shalari() if kutuphane is None else kutuphane
     for ad in GORSEL_ADLARI:
         g = gkayit.get(ad) or {}
-        gecti, s, yedek = _kabul_edilen_gorsel(g)
+        gecti, s, yedek = _kabul_edilen_gorsel(g, havuz)
         kabul_sha[ad] = s
         if yedek:
             yedekler.append(ad)

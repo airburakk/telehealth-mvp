@@ -53,6 +53,7 @@ export const CRON_SCHEDULES: Record<string, string> = {
   "/api/cron/ingest-hukuk": "20 2 * * *",            // 05:20 TR — Yargıtay + Doktrin + TTB (Pazartesi)
   "/api/cron/ingest-doaj": "21 2 * * *",             // 05:21 TR — DOAJ (2026-09-05 ayrıldı, maxDuration 800; 2026-10-02: 47→21 — Europe PMC'nin 300 sn tavanından sonra, translate-news'ten ÖNCE)
   "/api/cron/ingest-dernekler": "35 2 * * *",        // 05:35 TR — uzmanlık dernekleri RSS'i (2026-09-04: ingest-doctorium'un 300 sn sınırından ayrıldı)
+  "/api/cron/ingest-official-notices": "36 2 * * *",  // 05:36 TR — sabah Post baskısı öncesi resmî duyurular (120 sn)
   "/api/cron/translate-news": "40 2 * * *",          // 05:40 TR — özet GİRİŞİ çevirisi: TÜM ingest-* bittikten SONRA (en kötü bitiş 02:36), baskıdan önce — v6.206
   "/api/cron/generate-ai-summaries": "56 2 * * *",   // 05:56 TR — AI özetinin PROAKTİF üretimi (2026-09-05: tembel üretim daily-digest'i özetsiz besliyordu; tüm ingest'ler + translate-news bittikten SONRA, Post'tan ÖNCE)
   "/api/cron/registry-sync": "0 3 * * *",            // 06:00 TR — HealthTürkiye dizini (değişmedi)
@@ -62,4 +63,5 @@ export const CRON_SCHEDULES: Record<string, string> = {
   "/api/cron/rubrik-hatirlatma": "0 6 * * *",        // 09:00 TR — içerik takvimi rubrik hatırlatması: BUGÜN (12:00 yayını) + YARIN yuvası hazır mı (v6.345, 2026-10-10)
   "/api/cron/pending-docs-reminders": "0 7 * * *",   // 10:00 TR — DOCS_PENDING hasta hatırlatması
   "/api/cron/trial-sweep": "20 7 * * *",             // 10:20 TR — Doctorium deneme: hatırlatma 7/3/1 · süre doldu · imha bildirimi (+60 g) · imha (+90 g, fail-closed) — 2026-09-05
+  "/api/cron/refresh-official-notices": "30 14 * * *", // 17:30 TR — sabah baskısından sonra gelen duyurular; 18:00 bildirimi öncesi
 };
