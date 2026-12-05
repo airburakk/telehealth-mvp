@@ -18,7 +18,9 @@ import { GirdiHatasi, gorselUret } from "@/lib/karusel-gorsel/uret";
 //   gövde: { gorsel: "kapak"|"haber-1".."haber-6", item: editorial.items[i] (detailTitle · detailSummary · detailCategory ·
 //            sourceUrl), kullanilan?: string[] }
 //   → 200 { gorsel, sonuc: "GECTI"|"KALDI", png|null, pngSha256, kahramanNesne, satir, styleVersion, imageModel,
-//           checkModel, gorselUsd|null, denetimUsd, sureSn }  ·  400 girdi  ·  401  ·  413  ·  429  ·  500
+//           checkModel, gorselUsd|null, denetimUsd, sureSn, hataTuru }  ·  400 girdi  ·  401  ·  413  ·  429  ·  500
+//   · `hataTuru` (GEÇTİ'de null): `icerik` = denetimden geçmedi (normal) · `kimlik|kredi|model|saglayici|denetim|sure|diger`
+//     = altyapı sorunu, HTTP yine 200 → n8n bu alana bakıp koşuyu KIRMIZIYA çevirir (sessiz KALDI olmasın).
 //   · 503 KARUSEL_EDITORYAL_TOKEN · HF_CREDENTIALS · ANTHROPIC_API_KEY'den biri yok (uç UYKUDA)
 //
 // Self-auth ([[api-routes-need-self-auth]]): editoryal ucuyla AYNI jeton (aynı n8n akışı; ikisi de para harcar). Hız sınırı

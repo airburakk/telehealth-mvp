@@ -15,8 +15,12 @@ export type HfSonuc = { usd: number | null; requestId: string | null; sureSn: nu
 const BITTI = new Set(["completed", "failed", "nsfw", "canceled"]);
 
 export class HfHata extends Error {
-  constructor(message: string, readonly kalici = false) { super(message); }
+  /** `durum`: Higgsfield HTTP kodu (yalnız HTTP yanıtından doğan hatada); hata türü sınıflandırması bunu okur. */
+  constructor(message: string, readonly kalici = false, readonly durum: number | null = null) { super(message); }
 }
+
+/** Yeniden denemenin aynı sonucu vereceği HTTP kodları: 401 kimlik · 402 kredi/ödeme · 404 model ya da istek kimliği. */
+export const HF_KALICI_DURUMLAR: ReadonlySet<number> = new Set([401, 402, 404]);
 
 /** İstek süresi: kendi üst sınırı ile `sonZaman`'a kalan sürenin küçüğü (en az 1 sn) — uç Vercel tavanını aşmasın. */
 export function istekSuresi(ustSinirMs: number, sonZaman: number, simdi: number): number {
@@ -31,8 +35,8 @@ async function hf(a: HfAyar, sonZaman: number, method: string, url: string, body
     signal: AbortSignal.timeout(istekSuresi(60_000, sonZaman, (a.simdi ?? Date.now)())),
   });
   const metin = await res.text();
-  // 401/404: kimlik ya da istek kimliği geçersiz — yeniden denemek anlamsız.
-  if (!res.ok) throw new HfHata(`Higgsfield HTTP ${res.status}: ${metin.slice(0, 300)}`, res.status === 401 || res.status === 404);
+  // 401/402/404: kimlik, kredi ya da model/istek kimliği — yeniden denemek anlamsız.
+  if (!res.ok) throw new HfHata(`Higgsfield HTTP ${res.status}: ${metin.slice(0, 300)}`, HF_KALICI_DURUMLAR.has(res.status), res.status);
   return metin ? (JSON.parse(metin) as Record<string, unknown>) : {};
 }
 

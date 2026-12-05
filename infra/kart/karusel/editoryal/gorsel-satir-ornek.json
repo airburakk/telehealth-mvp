@@ -48,7 +48,8 @@
    "checkModel": "claude-haiku-5-5",
    "gorselUsd": 0.01,
    "denetimUsd": 0.00017,
-   "sureSn": 0
+   "sureSn": 0,
+   "hataTuru": null
   },
   "tekrar-sonra-gecer": {
    "gorsel": "kapak",
@@ -121,7 +122,8 @@
    "checkModel": "claude-haiku-5-5",
    "gorselUsd": 0.02,
    "denetimUsd": 0.00033,
-   "sureSn": 0
+   "sureSn": 0,
+   "hataTuru": null
   },
   "uc-denemede-kalir": {
    "gorsel": "haber-5",
@@ -215,7 +217,8 @@
    "checkModel": "claude-haiku-5-5",
    "gorselUsd": 0.03,
    "denetimUsd": 0.0005,
-   "sureSn": 0
+   "sureSn": 0,
+   "hataTuru": "icerik"
   }
  }
 }
