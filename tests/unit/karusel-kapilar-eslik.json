@@ -97,7 +97,7 @@
     [
      "temkin",
      false,
-     "klinik öncesi bulgu; temkin cümlesi yok"
+     "klinik öncesi bulgu (\"fare\" — kaynakta: …bulgu farelerde gözlendi.…); temkin cümlesi yok"
     ],
     [
      "yasak_sozcuk",
@@ -121,7 +121,7 @@
     ]
    ],
    "geriBildirim": [
-    "- temkin: klinik öncesi bulgu; temkin cümlesi yok"
+    "- temkin: klinik öncesi bulgu (\"fare\" — kaynakta: …bulgu farelerde gözlendi.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
    ],
    "kisaltilacak": [],
    "kisaltmaMesaji": null
@@ -153,7 +153,7 @@
     [
      "temkin",
      false,
-     "klinik öncesi bulgu; temkin cümlesi yok"
+     "klinik öncesi bulgu (\"rat\" — kaynakta: …treated rat model.…); temkin cümlesi yok"
     ],
     [
      "yasak_sozcuk",
@@ -177,7 +177,7 @@
     ]
    ],
    "geriBildirim": [
-    "- temkin: klinik öncesi bulgu; temkin cümlesi yok"
+    "- temkin: klinik öncesi bulgu (\"rat\" — kaynakta: …treated rat model.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
    ],
    "kisaltilacak": [],
    "kisaltmaMesaji": null
@@ -209,7 +209,7 @@
     [
      "temkin",
      false,
-     "klinik öncesi bulgu; temkin cümlesi yok"
+     "klinik öncesi bulgu (\"hücre\" — kaynakta: …kanser hücrelerinde etki.…); temkin cümlesi yok"
     ],
     [
      "yasak_sozcuk",
@@ -233,7 +233,7 @@
     ]
    ],
    "geriBildirim": [
-    "- temkin: klinik öncesi bulgu; temkin cümlesi yok"
+    "- temkin: klinik öncesi bulgu (\"hücre\" — kaynakta: …kanser hücrelerinde etki.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
    ],
    "kisaltilacak": [],
    "kisaltmaMesaji": null
@@ -265,7 +265,7 @@
     [
      "temkin",
      false,
-     "klinik öncesi bulgu; temkin cümlesi yok"
+     "klinik öncesi bulgu (\"mice\" — kaynakta: …study in mice.…); temkin cümlesi yok"
     ],
     [
      "yasak_sozcuk",
@@ -289,7 +289,7 @@
     ]
    ],
    "geriBildirim": [
-    "- temkin: klinik öncesi bulgu; temkin cümlesi yok"
+    "- temkin: klinik öncesi bulgu (\"mice\" — kaynakta: …study in mice.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
    ],
    "kisaltilacak": [],
    "kisaltmaMesaji": null
@@ -1304,7 +1304,7 @@
     ]
    ],
    "geriBildirim": [
-    "- temkin: klinik araştırma kaydı bulgu; temkin cümlesi yok"
+    "- temkin: klinik araştırma kaydı bulgu; temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bu bir araştırma duyurusudur, tedavi sonucu değildir.\""
    ],
    "kisaltilacak": [],
    "kisaltmaMesaji": null
@@ -1444,7 +1444,7 @@
     [
      "temkin",
      false,
-     "klinik öncesi bulgu; temkin cümlesi yok"
+     "klinik öncesi bulgu (\"rat\" — kaynakta: …ın the rat, dosing differed.…); temkin cümlesi yok"
     ],
     [
      "yasak_sozcuk",
@@ -1468,7 +1468,7 @@
     ]
    ],
    "geriBildirim": [
-    "- temkin: klinik öncesi bulgu; temkin cümlesi yok"
+    "- temkin: klinik öncesi bulgu (\"rat\" — kaynakta: …ın the rat, dosing differed.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
    ],
    "kisaltilacak": [],
    "kisaltmaMesaji": null
@@ -1500,7 +1500,7 @@
     [
      "temkin",
      false,
-     "klinik öncesi bulgu; temkin cümlesi yok"
+     "klinik öncesi bulgu (\"cell line\" — kaynakta: …an ın vıtro assay with cell lines.…); temkin cümlesi yok"
     ],
     [
      "yasak_sozcuk",
@@ -1524,7 +1524,7 @@
     ]
    ],
    "geriBildirim": [
-    "- temkin: klinik öncesi bulgu; temkin cümlesi yok"
+    "- temkin: klinik öncesi bulgu (\"cell line\" — kaynakta: …an ın vıtro assay with cell lines.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
    ],
    "kisaltilacak": [],
    "kisaltmaMesaji": null
@@ -2119,7 +2119,7 @@
     [
      "temkin",
      false,
-     "klinik öncesi bulgu; temkin cümlesi yok"
+     "klinik öncesi bulgu (\"cells\" — kaynakta: …ro fertilization outcomes and granulosa cells.…); temkin cümlesi yok"
     ],
     [
      "yasak_sozcuk",
@@ -2143,7 +2143,7 @@
     ]
    ],
    "geriBildirim": [
-    "- temkin: klinik öncesi bulgu; temkin cümlesi yok"
+    "- temkin: klinik öncesi bulgu (\"cells\" — kaynakta: …ro fertilization outcomes and granulosa cells.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
    ],
    "kisaltilacak": [],
    "kisaltmaMesaji": null
@@ -2201,6 +2201,854 @@
    "geriBildirim": [
     "- yasak_sozcuk: hekim (geçtiği alan: detailSummary). Bu sözcük tırnak içindeki özgün başlık, etkinlik veya kurum adı dahil HİÇBİR yerde geçemez; o adı tırnaksız, kendi sözlerinle anlat. \"hekim\" yerine \"doktor\" yaz (ör. \"doktorların hukuki sorumluluğu konulu toplantı\")."
    ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "zayif-yalniz-sayfada",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Narratif derleme, lipoprotein(a)nın dağılımını ve kardiyovasküler etkilerini ele alıyor. Bu derleme tek başına bir tedavi kılavuzu değildir."
+   },
+   "item": {
+    "streamLabel": "Akademik",
+    "url": "https://x"
+   },
+   "src": "Kaynak: Drugs in Context · Akış: Akademik\nBaşlık: Lipoprotein(a) yönetimi\nÖzet: insanlar ve primatlarda dağılım.\n\n--- KAYNAKTAN OKUNAN METİN ---\nproliferation of smooth muscle cells, representing substantial steps",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "zayif-sayfa-menu-adres",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Narratif derleme, lipoprotein(a)nın dağılımını ve kardiyovasküler etkilerini ele alıyor. Bu derleme tek başına bir tedavi kılavuzu değildir."
+   },
+   "item": {
+    "streamLabel": "Akademik",
+    "url": "https://x"
+   },
+   "src": "Kaynak: Drugs in Context · Akış: Akademik\nBaşlık: Lipoprotein(a) yönetimi\nÖzet: insanlar ve primatlarda dağılım.\n\n--- KAYNAKTAN OKUNAN METİN ---\nAntigen Presenting Cells dendritic cells; 4. Institute of Animal Health",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "zayif-edisyonda",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Narratif derleme, lipoprotein(a)nın dağılımını ve kardiyovasküler etkilerini ele alıyor. Bu derleme tek başına bir tedavi kılavuzu değildir."
+   },
+   "item": {
+    "streamLabel": "Akademik",
+    "url": "https://x"
+   },
+   "src": "Başlık: Kanser hücrelerinde yeni bulgu\n\n--- KAYNAKTAN OKUNAN METİN ---\nhuman cohort",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     false,
+     "klinik öncesi bulgu (\"hücre\" — kaynakta: …başlık: kanser hücrelerinde yeni bulgu…); temkin cümlesi yok"
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- temkin: klinik öncesi bulgu (\"hücre\" — kaynakta: …başlık: kanser hücrelerinde yeni bulgu…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "guclu-sayfada",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Narratif derleme, lipoprotein(a)nın dağılımını ve kardiyovasküler etkilerini ele alıyor. Bu derleme tek başına bir tedavi kılavuzu değildir."
+   },
+   "item": {
+    "streamLabel": "Akademik",
+    "url": "https://x"
+   },
+   "src": "Kaynak: Drugs in Context · Akış: Akademik\nBaşlık: Lipoprotein(a) yönetimi\nÖzet: insanlar ve primatlarda dağılım.\n\n--- KAYNAKTAN OKUNAN METİN ---\nThe effect was confirmed in mice treated for 4 weeks.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     false,
+     "klinik öncesi bulgu (\"mice\" — kaynakta: …n metin --- the effect was confirmed in mice treated for 4 weeks.…); temkin cümlesi yok"
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- temkin: klinik öncesi bulgu (\"mice\" — kaynakta: …n metin --- the effect was confirmed in mice treated for 4 weeks.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "guclu-murine",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Narratif derleme, lipoprotein(a)nın dağılımını ve kardiyovasküler etkilerini ele alıyor. Bu derleme tek başına bir tedavi kılavuzu değildir."
+   },
+   "item": {
+    "streamLabel": "Akademik",
+    "url": "https://x"
+   },
+   "src": "Kaynak: Drugs in Context · Akış: Akademik\nBaşlık: Lipoprotein(a) yönetimi\nÖzet: insanlar ve primatlarda dağılım.\n\n--- KAYNAKTAN OKUNAN METİN ---\nA murine model of atherosclerosis.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     false,
+     "klinik öncesi bulgu (\"murine\" — kaynakta: …ılım. --- kaynaktan okunan metin --- a murine model of atherosclerosis.…); temkin cümlesi yok"
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- temkin: klinik öncesi bulgu (\"murine\" — kaynakta: …ılım. --- kaynaktan okunan metin --- a murine model of atherosclerosis.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "guclu-animal-model",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Narratif derleme, lipoprotein(a)nın dağılımını ve kardiyovasküler etkilerini ele alıyor. Bu derleme tek başına bir tedavi kılavuzu değildir."
+   },
+   "item": {
+    "streamLabel": "Akademik",
+    "url": "https://x"
+   },
+   "src": "Kaynak: Drugs in Context · Akış: Akademik\nBaşlık: Lipoprotein(a) yönetimi\nÖzet: insanlar ve primatlarda dağılım.\n\n--- KAYNAKTAN OKUNAN METİN ---\nResults from an animal model of disease.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     false,
+     "klinik öncesi bulgu (\"animal model\" — kaynakta: …naktan okunan metin --- results from an animal model of disease.…); temkin cümlesi yok"
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- temkin: klinik öncesi bulgu (\"animal model\" — kaynakta: …naktan okunan metin --- results from an animal model of disease.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "guclu-cell-culture",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Narratif derleme, lipoprotein(a)nın dağılımını ve kardiyovasküler etkilerini ele alıyor. Bu derleme tek başına bir tedavi kılavuzu değildir."
+   },
+   "item": {
+    "streamLabel": "Akademik",
+    "url": "https://x"
+   },
+   "src": "Kaynak: Drugs in Context · Akış: Akademik\nBaşlık: Lipoprotein(a) yönetimi\nÖzet: insanlar ve primatlarda dağılım.\n\n--- KAYNAKTAN OKUNAN METİN ---\nPrimary cell culture experiments.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     false,
+     "klinik öncesi bulgu (\"cell culture\" — kaynakta: …--- kaynaktan okunan metin --- primary cell culture experiments.…); temkin cümlesi yok"
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- temkin: klinik öncesi bulgu (\"cell culture\" — kaynakta: …--- kaynaktan okunan metin --- primary cell culture experiments.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "ayracsiz-zayif",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Narratif derleme, lipoprotein(a)nın dağılımını ve kardiyovasküler etkilerini ele alıyor. Bu derleme tek başına bir tedavi kılavuzu değildir."
+   },
+   "item": {
+    "streamLabel": "Akademik",
+    "url": "https://x"
+   },
+   "src": "Tübül hücrelerinde parmak izi benzeri yapılar.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     false,
+     "klinik öncesi bulgu (\"hücre\" — kaynakta: …tübül hücrelerinde parmak izi benzeri yapılar.…); temkin cümlesi yok"
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- temkin: klinik öncesi bulgu (\"hücre\" — kaynakta: …tübül hücrelerinde parmak izi benzeri yapılar.…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "tetik-baglam-emoji",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Narratif derleme, lipoprotein(a)nın dağılımını ve kardiyovasküler etkilerini ele alıyor. Bu derleme tek başına bir tedavi kılavuzu değildir."
+   },
+   "item": {
+    "streamLabel": "Akademik",
+    "url": "https://x"
+   },
+   "src": "🧪🧪 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx in vitro ğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğ 🧫",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     false,
+     "klinik öncesi bulgu (\"in vitro\" — kaynakta: …xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx in vitro ğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğ…); temkin cümlesi yok"
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- temkin: klinik öncesi bulgu (\"in vitro\" — kaynakta: …xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx in vitro ğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğ…); temkin cümlesi yok. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: \"gösterilmedi\", \"gösterilmiş değil\", \"göstermez\", \"kanıtlanmadı\", \"henüz\", \"araştırma duyurusu\", \"tedavi sonucu değil\", \"klinik yarar\", \"insanlarda\". Örnek: \"Bulgu henüz insanlarda gösterilmedi.\" ya da \"Klinik yararı henüz gösterilmedi.\""
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "mevzuat-buyuksehir",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Karar, Şanlıurfa Büyükşehir Belediye Başkanlığınca Haliliye sınırlarındaki taşınmazların acele kamulaştırılmasına ilişkindir."
+   },
+   "item": {
+    "streamLabel": "Mevzuat",
+    "url": "https://x"
+   },
+   "src": "x",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ],
+    [
+     "mevzuat_kunye",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "mevzuat-tbmm-buyukelci",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Türkiye Büyük Millet Meclisi kararı ve Büyükelçiliklere atama Resmî Gazete'de yayımlandı ve aynı gün yürürlüğe girdi."
+   },
+   "item": {
+    "streamLabel": "Mevzuat",
+    "url": "https://x"
+   },
+   "src": "x",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ],
+    [
+     "mevzuat_kunye",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "mevzuat-buyuk-yorum",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Büyük değişiklik getiren yönetmelik Resmî Gazete'de yayımlandı ve aynı gün yürürlüğe girdi."
+   },
+   "item": {
+    "streamLabel": "Mevzuat",
+    "url": "https://x"
+   },
+   "src": "x",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ],
+    [
+     "mevzuat_kunye",
+     false,
+     "büyük"
+    ]
+   ],
+   "geriBildirim": [
+    "- mevzuat_kunye: büyük"
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "mevzuat-onemlidir",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Yönetmelik Resmî Gazete'de yayımlandı; düzenleme önemlidir ve aynı gün yürürlüğe girdi; kurumlar uygulamaya başladı."
+   },
+   "item": {
+    "streamLabel": "Mevzuat",
+    "url": "https://x"
+   },
+   "src": "x",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ],
+    [
+     "mevzuat_kunye",
+     false,
+     "önemli"
+    ]
+   ],
+   "geriBildirim": [
+    "- mevzuat_kunye: önemli"
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "bin-kaynakta-bin",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "DSÖ verilerine göre 2025 yılında 570 bin kişi HIV ile ilişkili nedenlerle yaşamını yitirdi."
+   },
+   "item": {
+    "streamLabel": "Sektörel",
+    "url": "https://x"
+   },
+   "src": "DSÖ: 2025 yılında 570 bin kişi yaşamını yitirdi.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "bin-kaynakta-binden",
+   "taslak": {
+    "coverTitle": "Yapay zekâ ve sağlık hukuku",
+    "coverDeck": "Doktrin incelemesi yapay zekâyı sağlık hukuku açısından ele alıyor.",
+    "detailTitle": "Yapay zekâ sağlık hukuku kapsamında değerlendirildi",
+    "detailSummary": "Sağlık kayıtlarına göre 2025 yılında 12 bin vaka bildirildi ve ülke genelinde izlem çalışmaları sürüyor."
+   },
+   "item": {
+    "streamLabel": "Sektörel",
+    "url": "https://x"
+   },
+   "src": "2025 yılında 12 binden fazla vaka bildirildi.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [],
    "kisaltilacak": [],
    "kisaltmaMesaji": null
   },

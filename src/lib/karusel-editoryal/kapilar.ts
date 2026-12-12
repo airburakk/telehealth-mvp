@@ -32,13 +32,21 @@ const SOURCE_EXEMPT: [string, string[]][] = [
 const ALWAYS_BANNED = ["hekim", "uçtan uca", "mucize", "devrim", "çığır", "müjde", "umut ışığı", "kanıtlandı"];
 
 // Klinik öncesi / kayıt bulgusu işaretleri → temkin cümlesi zorunlu. Sonu boşluklu terim = sözcük sonu da aranır.
-const PRECLINICAL = ["in vitro", "hücre kültür", "cell line", "cells", "hücre", "mice", "mouse", "fare", "rat ",
-  "sıçan", "drosophila", "flies", "sinek", "zebrafish", "docking", "in silico", "animal"];
-const CAUTION = ["gösterilmedi", "gösterilmiş değil", "göstermez", "kanıtlanmadı", "henüz", "araştırma duyurusu",
+// 12.12 (kapilar.py ile aynı): iki sınıf. PRECLINICAL = çalışma türünü açıkça söyleyen işaretler → kaynağın HER yerinde.
+// PRECLINICAL_ZAYIF = insan çalışmalarında da sık geçen sözcükler → YALNIZ edisyon metninde (başlık + özet), çekilen sayfada
+// DEĞİL (30.11–11.12: dört insan çalışması sayfa gövdesi/menüsü/yazar adresindeki "cells"/"hücre"/"animal" yüzünden KALDI).
+const PRECLINICAL = ["in vitro", "hücre kültür", "cell line", "cell culture", "mice", "mouse", "murine", "fare", "rat ",
+  "sıçan", "drosophila", "zebrafish", "docking", "in silico", "animal model", "hayvan model"];
+const PRECLINICAL_ZAYIF = ["cells", "hücre", "animal", "flies", "sinek"];
+/** kaynak.ts sourceText'in edisyon metnini çekilen sayfadan ayıran işareti. */
+export const SAYFA_AYRACI = "--- KAYNAKTAN OKUNAN METİN ---";
+export const CAUTION = ["gösterilmedi", "gösterilmiş değil", "göstermez", "kanıtlanmadı", "henüz", "araştırma duyurusu",
   "tedavi sonucu değil", "klinik yarar", "insanlarda"];
 const TRIAL_STREAMS = ["İlaç & Cihaz"];
 const INNER_VOICE = ["kaynakta", "kaynak metin", "bilgi bulunma", "belirtilmemiş", "belirtilmemektedir"];
+// Sözcük başında aranır; özel adların içindekiler önce çıkarılır (11.12: "Büyükşehir" künyesi "büyük" sanıldı).
 const MEVZUAT_EVAL = ["önemli", "kritik", "büyük", "köklü", "yeni dönem", "beklenen", "olumlu", "olumsuz"];
+const MEVZUAT_OZEL_AD = ["büyükşehir", "büyük millet meclisi", "büyükelçi"];
 
 const W = "[\\p{L}\\p{N}_]";
 const NOT_BEFORE = `(?<!${W})`;
@@ -62,7 +70,33 @@ function numbers(s: string): string[] {
 const numForms = (n: string) => [n, n.replace(/,/g, "."), n.replace(/\./g, ",")];
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const IVF_RE = new RegExp(`in vitro fertili${W}*`, "gu");
-const PRECLINICAL_RE = PRECLINICAL.map((p) => new RegExp(NOT_BEFORE + escapeRe(p.trim()) + (p.endsWith(" ") ? NOT_AFTER : ""), "u"));
+/** Sözcük başında arama deseni; sonu boşluklu terim sözcük sonu da ister (kapilar.py _terim). */
+const terim = (p: string) => NOT_BEFORE + escapeRe(p.trim()) + (p.endsWith(" ") ? NOT_AFTER : "");
+const PRECLINICAL_RE: [string, RegExp][] = PRECLINICAL.map((p) => [p.trim(), new RegExp(terim(p), "u")]);
+const ZAYIF_RE: [string, RegExp][] = PRECLINICAL_ZAYIF.map((p) => [p.trim(), new RegExp(terim(p), "u")]);
+const MEVZUAT_EVAL_RE: [string, RegExp][] = MEVZUAT_EVAL.map((w) => [w, new RegExp(terim(w), "u")]);
+const MEVZUAT_OZEL_AD_RE = MEVZUAT_OZEL_AD.map((a) => new RegExp(terim(a) + `${W}*`, "gu"));
+
+/** Temkin kapısını tetikleyen ilk işaret ve bağlamı; yoksa null (kapilar.py klinik_oncesi_tetik ile birebir). */
+export function klinikOncesiTetik(src: string): string | null {
+  const fs = fold(src).replace(IVF_RE, " ");
+  const ayrac = fs.indexOf(fold(SAYFA_AYRACI));
+  const edisyon = ayrac < 0 ? fs : fs.slice(0, ayrac);
+  for (const [metin, desenler] of [[fs, PRECLINICAL_RE], [edisyon, ZAYIF_RE]] as const) {
+    for (const [p, re] of desenler) {
+      const m = re.exec(metin);
+      if (m) {
+        // Bağlam kod noktası cinsinden ±40 (Python dilimiyle aynı), boşluklar tekleştirilir.
+        const cp = [...metin];
+        const bas = [...metin.slice(0, m.index)].length;
+        const son = bas + [...m[0]].length;
+        const baglam = cp.slice(Math.max(0, bas - 40), son + 40).join("").split(/\s+/).filter(Boolean).join(" ");
+        return `"${p}" — kaynakta: …${baglam}…`;
+      }
+    }
+  }
+  return null;
+}
 
 export function check(e: Taslak, item: KapiItem, src: string, konum?: number): KapiSonucu[] {
   const out: KapiSonucu[] = [];
@@ -76,20 +110,21 @@ export function check(e: Taslak, item: KapiItem, src: string, konum?: number): K
 
   // 2) sayı kapısı — metindeki her sayı kaynakta (aynı biçimde ya da nokta/virgül eşdeğeriyle) geçmeli.
   // "11 bin" = kaynaktaki "11,000"/"11.000" (YALNIZ "bin" sözcüğüyle; "milyon" bilinçli olarak sıkı kalır).
-  const srcNums = new Set(numbers(src));
+  // 12.12: çevrim KAYNAĞA da uygulanır — Türkçe kaynak "570 bin" yazınca metindeki aynı "570 bin" reddediliyordu (30.11).
+  const srcNums = new Set([...numbers(src), ...numbers(src.replace(BIN_RE, "$1.000"))]);
   const textNum = text.replace(BIN_RE, "$1.000");
   const missing = [...new Set(numbers(textNum).filter((n) => !numForms(n).some((f) => srcNums.has(f))))].sort();
   out.push(["sayilar", missing.length === 0, missing.length ? "kaynakta yok: " + missing.join(", ") : ""]);
 
   // 3) temkin kapısı — terim SÖZCÜK BAŞINDA aranır ("Fırat" ≠ "rat ").
   // 27.11 (kapilar.py ile aynı): "in vitro fertilization" (tüp bebek) klinik tedavinin adıdır, laboratuvar bulgusu değil.
-  const fsPre = fs.replace(IVF_RE, " ");
-  const preclinical = PRECLINICAL_RE.some((re) => re.test(fsPre));
+  // 12.12: ayrıntı tetikleyen işareti + bağlamını söyler (model neden istendiğini bilmeden dört kez aynı yerde kalıyordu).
+  const tetik = klinikOncesiTetik(src);
   const trial = TRIAL_STREAMS.includes(item.streamLabel ?? "");
-  const need = preclinical || trial;
+  const need = tetik !== null || trial;
   const has = CAUTION.some((c) => fold(e.detailSummary).includes(c));
   out.push(["temkin", !need || has,
-    !need || has ? "" : (preclinical ? "klinik öncesi" : "klinik araştırma kaydı") + " bulgu; temkin cümlesi yok"]);
+    !need || has ? "" : (tetik !== null ? `klinik öncesi bulgu (${tetik})` : "klinik araştırma kaydı bulgu") + "; temkin cümlesi yok"]);
 
   // 4) yasak sözcükler
   const hits = ALWAYS_BANNED.filter((w) => ft.includes(w));
@@ -110,7 +145,8 @@ export function check(e: Taslak, item: KapiItem, src: string, konum?: number): K
 
   // 6) mevzuat: yalnız künye — yorum/değerlendirme sözcüğü yok
   if (item.streamLabel === "Mevzuat") {
-    const evalw = MEVZUAT_EVAL.filter((w) => ft.includes(w));
+    const fm = MEVZUAT_OZEL_AD_RE.reduce((s, re) => s.replace(re, " "), ft);
+    const evalw = MEVZUAT_EVAL_RE.filter(([, re]) => re.test(fm)).map(([w]) => w);
     out.push(["mevzuat_kunye", evalw.length === 0, evalw.join(", ")]);
   }
 

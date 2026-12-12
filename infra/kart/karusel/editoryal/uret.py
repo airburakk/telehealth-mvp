@@ -115,6 +115,18 @@ def yasak_sozcuk_satiri(d: str, e: dict) -> str:
     return satir
 
 
+def temkin_satiri(d: str) -> str:
+    """Temkin reddi: tetikleyen işaret (kapıdan) + kapının kabul ettiği ifadeler + örnek cümle.
+
+    12.12: model yalnız "- temkin: klinik öncesi bulgu; temkin cümlesi yok" görüyordu; "olgu bildirimidir, genellenemez" ya
+    da "tek başına kılavuz değildir" gibi makul ama listede olmayan cümleler yazıp dört denemede de kalıyordu.
+    """
+    ornek = ('"Bu bir araştırma duyurusudur, tedavi sonucu değildir."' if d.startswith('klinik araştırma')
+             else '"Bulgu henüz insanlarda gösterilmedi." ya da "Klinik yararı henüz gösterilmedi."')
+    return (f'- temkin: {d}. detailSummary\'nin son cümlesi şu ifadelerden birini içermeli: '
+            f'{", ".join(chr(34) + c + chr(34) for c in kapilar.CAUTION)}. Örnek: {ornek}')
+
+
 def kapi_sorunlari(gates, e: dict) -> list[str]:
     """Başarısız deterministik kapılar → modele gidecek ret satırları. Uzunlukta alan başına sayı + hedef + fark verilir."""
     out, uzun = [], False
@@ -123,6 +135,9 @@ def kapi_sorunlari(gates, e: dict) -> list[str]:
             continue
         if a == 'yasak_sozcuk':
             out.append(yasak_sozcuk_satiri(d, e))
+            continue
+        if a == 'temkin':
+            out.append(temkin_satiri(d))
             continue
         if a != 'uzunluk':
             out.append(f'- {a}: {d}')
