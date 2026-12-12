@@ -46,6 +46,32 @@ describe("kapılar — Python eşliği", () => {
     expect(v.geriBildirim[0]).toContain("tırnak içindeki özgün başlık");
     expect(v.geriBildirim[0]).toContain('"hekim" yerine "doktor" yaz');
   });
+  it("12.12: zayıf işaret (cells/hücre/animal) yalnız edisyon metninde sayılır; güçlü işaret sayfada da sayılır", () => {
+    const temkin = (ad: string) => vakalar.find((x) => x.ad === ad)!.beklenen.find(([a]) => a === "temkin")!;
+    for (const ad of ["zayif-yalniz-sayfada", "zayif-sayfa-menu-adres"]) expect(temkin(ad)[1], ad).toBe(true);
+    for (const ad of ["zayif-edisyonda", "ayracsiz-zayif", "guclu-sayfada", "guclu-murine", "guclu-animal-model", "guclu-cell-culture"]) {
+      expect(temkin(ad)[1], ad).toBe(false);
+    }
+    expect(temkin("guclu-sayfada")[2]).toContain('"mice" — kaynakta: …');
+  });
+  it("12.12: temkin geri bildirimi tetikleyeni, kabul edilen ifadeleri ve örnek cümleyi söyler", () => {
+    const g = vakalar.find((x) => x.ad === "guclu-sayfada")!.geriBildirim[0];
+    expect(g).toContain('"mice"');
+    expect(g).toContain('"henüz"');
+    expect(g).toContain("Örnek:");
+  });
+  it("12.12: mevzuat sözcükleri sözcük başında; Büyükşehir/TBMM/büyükelçi yorum sayılmaz", () => {
+    const kunye = (ad: string) => vakalar.find((x) => x.ad === ad)!.beklenen.find(([a]) => a === "mevzuat_kunye")!;
+    expect(kunye("mevzuat-buyuksehir")[1]).toBe(true);
+    expect(kunye("mevzuat-tbmm-buyukelci")[1]).toBe(true);
+    expect(kunye("mevzuat-buyuk-yorum")).toEqual(["mevzuat_kunye", false, "büyük"]);
+    expect(kunye("mevzuat-onemlidir")).toEqual(["mevzuat_kunye", false, "önemli"]);
+  });
+  it("12.12: kaynak \"N bin\" yazıyorsa metindeki aynı \"N bin\" kabul edilir", () => {
+    for (const ad of ["bin-kaynakta-bin", "bin-kaynakta-binden"]) {
+      expect(vakalar.find((x) => x.ad === ad)!.beklenen.find(([a]) => a === "sayilar")![1], ad).toBe(true);
+    }
+  });
   it("onaylı 14 Kasım metinleri kapılardan geçer", () => {
     for (const v of vakalar.filter((x) => x.ad.startsWith("ornek-"))) expect(passed(check(v.taslak, v.item, v.src)), v.ad).toBe(true);
   });

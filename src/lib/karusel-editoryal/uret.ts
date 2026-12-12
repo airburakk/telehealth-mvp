@@ -11,7 +11,7 @@
 import { createHash } from "node:crypto";
 import type Anthropic from "@anthropic-ai/sdk";
 import { modelParams } from "@/lib/ai-model";
-import { ALANLAR, check, cpLen, fold, LIMITS, MIN_LEN, type KapiSonucu, type Taslak } from "./kapilar";
+import { ALANLAR, CAUTION, check, cpLen, fold, LIMITS, MIN_LEN, type KapiSonucu, type Taslak } from "./kapilar";
 import { collect, edisyonMetni, sourceText, type EdisyonOgesi, type Getir } from "./kaynak";
 import { ictihatMi, ictihatTaslagi } from "./ictihat";
 import ornekVerisi from "./ornekler.json";
@@ -154,6 +154,19 @@ export function yasakSozcukSatiri(d: string, e: Taslak): string {
   return satir;
 }
 
+/**
+ * Temkin reddi: tetikleyen işaret (kapıdan) + kapının kabul ettiği ifadeler + örnek cümle (uret.py temkin_satiri ile birebir).
+ * 12.12: model yalnız "- temkin: klinik öncesi bulgu; temkin cümlesi yok" görüyordu; "olgu bildirimidir, genellenemez" gibi
+ * makul ama listede olmayan cümleler yazıp dört denemede de kalıyordu.
+ */
+export function temkinSatiri(d: string): string {
+  const ornek = d.startsWith("klinik araştırma")
+    ? '"Bu bir araştırma duyurusudur, tedavi sonucu değildir."'
+    : '"Bulgu henüz insanlarda gösterilmedi." ya da "Klinik yararı henüz gösterilmedi."';
+  return `- temkin: ${d}. detailSummary'nin son cümlesi şu ifadelerden birini içermeli: ` +
+    `${CAUTION.map((c) => `"${c}"`).join(", ")}. Örnek: ${ornek}`;
+}
+
 /** Başarısız deterministik kapılar → modele gidecek ret satırları (uret.py kapi_sorunlari ile birebir; eşlik fikstürü kilitler). */
 export function kapiSorunlari(gates: KapiSonucu[], e: Taslak): string[] {
   const out: string[] = [];
@@ -162,6 +175,10 @@ export function kapiSorunlari(gates: KapiSonucu[], e: Taslak): string[] {
     if (ok) continue;
     if (a === "yasak_sozcuk") {
       out.push(yasakSozcukSatiri(d, e));
+      continue;
+    }
+    if (a === "temkin") {
+      out.push(temkinSatiri(d));
       continue;
     }
     if (a !== "uzunluk") {

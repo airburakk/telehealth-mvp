@@ -90,6 +90,34 @@ def vakalar():
     ekle('yasak-hekim-tirnak', dict(E, detailSummary='Tıp fakültesi, “Hekimlerin Hukuki Sorumluluğu” konulu bilimsel toplantı '
                                                      'düzenliyor. Toplantıda doktorların hukuki sorumlulukları ele alınacak.'), 'x')
 
+    # 12.12 düzeltmeleri — 30.11–11.12'nin yanlış alarmlarından gerçek bağlamlar.
+    sayfa = '\n\n--- KAYNAKTAN OKUNAN METİN ---\n'
+    ed_lpa = 'Kaynak: Drugs in Context · Akış: Akademik\nBaşlık: Lipoprotein(a) yönetimi\nÖzet: insanlar ve primatlarda dağılım.'
+    lpa = dict(E, detailSummary='Narratif derleme, lipoprotein(a)nın dağılımını ve kardiyovasküler etkilerini ele alıyor. '
+                                'Bu derleme tek başına bir tedavi kılavuzu değildir.')
+    ekle('zayif-yalniz-sayfada', lpa, ed_lpa + sayfa + 'proliferation of smooth muscle cells, representing substantial steps', 'Akademik')
+    ekle('zayif-sayfa-menu-adres', lpa, ed_lpa + sayfa + 'Antigen Presenting Cells dendritic cells; 4. Institute of Animal Health', 'Akademik')
+    ekle('zayif-edisyonda', lpa, 'Başlık: Kanser hücrelerinde yeni bulgu' + sayfa + 'human cohort', 'Akademik')
+    ekle('guclu-sayfada', lpa, ed_lpa + sayfa + 'The effect was confirmed in mice treated for 4 weeks.', 'Akademik')
+    ekle('guclu-murine', lpa, ed_lpa + sayfa + 'A murine model of atherosclerosis.', 'Akademik')
+    ekle('guclu-animal-model', lpa, ed_lpa + sayfa + 'Results from an animal model of disease.', 'Akademik')
+    ekle('guclu-cell-culture', lpa, ed_lpa + sayfa + 'Primary cell culture experiments.', 'Akademik')
+    ekle('ayracsiz-zayif', lpa, 'Tübül hücrelerinde parmak izi benzeri yapılar.', 'Akademik')
+    ekle('tetik-baglam-emoji', lpa, '🧪🧪 ' + 'x' * 50 + ' in vitro ' + 'ğ' * 50 + ' 🧫', 'Akademik')
+    rg = dict(E, detailSummary='Karar, Şanlıurfa Büyükşehir Belediye Başkanlığınca Haliliye sınırlarındaki taşınmazların '
+                               'acele kamulaştırılmasına ilişkindir.')
+    ekle('mevzuat-buyuksehir', rg, 'x', 'Mevzuat')
+    ekle('mevzuat-tbmm-buyukelci', dict(E, detailSummary='Türkiye Büyük Millet Meclisi kararı ve Büyükelçiliklere atama '
+                                                         'Resmî Gazete\'de yayımlandı ve aynı gün yürürlüğe girdi.'), 'x', 'Mevzuat')
+    ekle('mevzuat-buyuk-yorum', dict(E, detailSummary='Büyük değişiklik getiren yönetmelik Resmî Gazete\'de yayımlandı ve '
+                                                      'aynı gün yürürlüğe girdi.'), 'x', 'Mevzuat')
+    ekle('mevzuat-onemlidir', dict(E, detailSummary='Yönetmelik Resmî Gazete\'de yayımlandı; düzenleme önemlidir ve '
+                                                    'aynı gün yürürlüğe girdi; kurumlar uygulamaya başladı.'), 'x', 'Mevzuat')
+    ekle('bin-kaynakta-bin', dict(E, detailSummary='DSÖ verilerine göre 2025 yılında 570 bin kişi HIV ile ilişkili nedenlerle '
+                                                   'yaşamını yitirdi.'), 'DSÖ: 2025 yılında 570 bin kişi yaşamını yitirdi.')
+    ekle('bin-kaynakta-binden', dict(E, detailSummary='Sağlık kayıtlarına göre 2025 yılında 12 bin vaka bildirildi ve ülke genelinde izlem çalışmaları sürüyor.'),
+         '2025 yılında 12 binden fazla vaka bildirildi.')
+
     # Onaylı 14 Kasım biçem örnekleri — her biri kendi metniyle kaynak (kapılardan GEÇMELİ)
     ornek = json.loads((HERE / 'ornekler.json').read_text(encoding='utf-8'))['items']
     for i, o in enumerate(ornek):
