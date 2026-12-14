@@ -30,8 +30,8 @@ E = {'coverTitle': 'Yapay zekâ ve sağlık hukuku', 'coverDeck': 'Doktrin incel
 def vakalar():
     v = []
 
-    def ekle(ad, e, src, akis='Sektörel'):
-        v.append({'ad': ad, 'taslak': e, 'item': {'streamLabel': akis, 'url': 'https://x'}, 'src': src})
+    def ekle(ad, e, src, akis='Sektörel', url='https://x'):
+        v.append({'ad': ad, 'taslak': e, 'item': {'streamLabel': akis, 'url': url}, 'src': src})
 
     # test_editoryal.py vakaları
     ekle('temkin-firat', E, 'Fırat Üniversitesi Doğu Araştırmaları Dergisi (2007).', 'Arşivden Doktrin')
@@ -47,6 +47,24 @@ def vakalar():
     akr = dict(E, coverDeck='Klinik beş yıllık akreditasyon aldı; karar kurum tarafından duyuruldu.')
     ekle('akredit-kaynaksiz', akr, 'Klinik yeni bir dönem başlattı.')
     ekle('akredit-kaynakli', akr, 'The clinic was accredited for five years.')
+    # 14.12 vaka: gerçek taslak 2; resmî adı koru, genel yasağı kaldırma.
+    kurum = 'Diş Hekimliği Fakültesi'
+    rg = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-3.htm'
+    kaynak = 'NUH NACİ YAZGAN ÜNİVERSİTESİ DİŞ HEKİMLİĞİ\nFAKÜLTESİ. 14 Aralık 2026, sayı 33460.'
+    dis = {
+        'coverTitle': 'Diş Hekimliği Fakültesi yönetmeliği',
+        'coverDeck': "Nuh Naci Yazgan Üniversitesi'nin eğitim-öğretim ve sınav yönetmeliğinde değişiklik yapıldı. Resmî Gazete, 14 Aralık 2026.",
+        'detailTitle': 'Diş Hekimliği Fakültesi yönetmeliğinde değişiklik',
+        'detailSummary': 'Nuh Naci Yazgan Üniversitesi Diş Hekimliği Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliğinde değişiklik yapıldı. '
+                         "Yönetmelik, 14 Aralık 2026 tarihli ve 33460 sayılı Resmî Gazete'de yayımlandı.",
+    }
+    ekle('resmi-dis-fakultesi', dis, kaynak, 'Mevzuat', rg)
+    ekle('resmi-dis-kaynakta-yok', dis, kaynak.replace('DİŞ HEKİMLİĞİ\nFAKÜLTESİ', 'SAĞLIK BİLİMLERİ'), 'Mevzuat', rg)
+    ekle('resmi-dis-yanlis-alan-adi', dis, kaynak, 'Mevzuat', 'https://resmigazete.gov.tr.example/ilan')
+    ekle('resmi-dis-yanlis-akis', dis, kaynak, 'Sektörel', rg)
+    ekle('resmi-dis-disinda-hekim', dict(dis, detailTitle=kurum + ' hekimlere seslendi'), kaynak, 'Mevzuat', rg)
+    ekle('resmi-dis-tam-sozcuk', dict(dis, detailTitle=kurum + 'nde değişiklik'), kaynak, 'Mevzuat', rg)
+    ekle('resmi-dis-baska-yasak', dict(dis, detailTitle=kurum + ' için mucize'), kaynak, 'Mevzuat', rg)
     ekle('uzunluk-kisa', dict(E, detailSummary='Kısa.'), 'x')
     ekle('baglanti', dict(E, coverDeck=E['coverDeck'] + ' https://ornek.org'), 'x')
 

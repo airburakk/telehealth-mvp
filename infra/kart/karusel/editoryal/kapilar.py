@@ -23,6 +23,10 @@ SOURCE_EXEMPT = {
     'kesin tedavi': ('kesin tedavi', 'cure'),
 }
 ALWAYS_BANNED = ('hekim', 'uçtan uca', 'mucize', 'devrim', 'çığır', 'müjde', 'umut ışığı', 'kanıtlandı')
+# 14.12: “hekim” yasağı sürer; yalnız kaynakta da bulunan tam fakülte adı maskelenir.
+DENTAL_FACULTY = re.compile(r'(?<!\w)diş\s+hekimliği\s+fakültesi(?!\w)')
+OFFICIAL_GAZETTE = re.compile(r'^https://(?:www\.)?resmigazete\.gov\.tr/')
+
 
 # Klinik öncesi / kayıt bulgusu işaretleri → temkin cümlesi zorunlu.
 # 12.12: iki sınıf. PRECLINICAL = çalışma türünü açıkça söyleyen işaretler → kaynağın HER yerinde aranır.
@@ -112,7 +116,10 @@ def check(e: dict, item: dict, src: str, konum: int | None = None) -> list[tuple
                 (f'klinik öncesi bulgu ({tetik})' if tetik else 'klinik araştırma kaydı bulgu') + '; temkin cümlesi yok'))
 
     # 4) yasak sözcükler
-    hits = [w for w in ALWAYS_BANNED if w in ft]
+    official_faculty = (item.get('streamLabel') == 'Mevzuat' and OFFICIAL_GAZETTE.match(item.get('url') or '')
+                        and DENTAL_FACULTY.search(fs))
+    hekim_text = (' '.join(DENTAL_FACULTY.sub(' ', _fold(e[k])) for k in LIMITS) if official_faculty else ft)
+    hits = [w for w in ALWAYS_BANNED if w in (hekim_text if w == 'hekim' else ft)]
     hits += [w for w, src_keys in SOURCE_EXEMPT.items() if w in ft and not any(k in fs for k in src_keys)]
     out.append(('yasak_sozcuk', not hits, ', '.join(hits)))
 
