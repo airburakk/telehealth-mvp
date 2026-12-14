@@ -51,6 +51,10 @@ const MEVZUAT_OZEL_AD = ["büyükşehir", "büyük millet meclisi", "büyükelç
 const W = "[\\p{L}\\p{N}_]";
 const NOT_BEFORE = `(?<!${W})`;
 const NOT_AFTER = `(?!${W})`;
+// 14.12: “hekim” yasağı sürer; yalnız kaynakta da bulunan tam fakülte adı maskelenir.
+const DENTAL_FACULTY = new RegExp(`${NOT_BEFORE}diş\\s+hekimliği\\s+fakültesi${NOT_AFTER}`, "gu");
+const OFFICIAL_GAZETTE = /^https:\/\/(?:www\.)?resmigazete\.gov\.tr\//;
+
 const NUM_RE = /\p{Nd}+(?:[.,]\p{Nd}+)?/gu;
 const BIN_RE = new RegExp(`${NOT_BEFORE}(\\p{Nd}{1,3})\\s+bin(?:den|de|e|i|in|ler${W}*)?${NOT_AFTER}`, "gu");
 const PERSON_RE = new RegExp(`${NOT_BEFORE}(?:Prof|Doç|Dr|Uzm|Op)\\.\\s*(?:Dr\\.\\s*)?[A-ZÇĞİÖŞÜ][a-zçğıöşü]+`, "gu");
@@ -127,7 +131,12 @@ export function check(e: Taslak, item: KapiItem, src: string, konum?: number): K
     !need || has ? "" : (tetik !== null ? `klinik öncesi bulgu (${tetik})` : "klinik araştırma kaydı bulgu") + "; temkin cümlesi yok"]);
 
   // 4) yasak sözcükler
-  const hits = ALWAYS_BANNED.filter((w) => ft.includes(w));
+  const officialFaculty = item.streamLabel === "Mevzuat" && OFFICIAL_GAZETTE.test(item.url ?? "") &&
+    fs.search(DENTAL_FACULTY) !== -1;
+  const hekimText = officialFaculty
+    ? ALANLAR.map((key) => fold(e[key]).replace(DENTAL_FACULTY, " ")).join(" ")
+    : ft;
+  const hits = ALWAYS_BANNED.filter((w) => (w === "hekim" ? hekimText : ft).includes(w));
   hits.push(...SOURCE_EXEMPT.filter(([w, keys]) => ft.includes(w) && !keys.some((k) => fs.includes(k))).map(([w]) => w));
   out.push(["yasak_sozcuk", hits.length === 0, hits.join(", ")]);
 
