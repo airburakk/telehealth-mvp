@@ -687,6 +687,426 @@
    "kisaltmaMesaji": null
   },
   {
+   "ad": "resmi-dis-fakultesi",
+   "taslak": {
+    "coverTitle": "Diş Hekimliği Fakültesi yönetmeliği",
+    "coverDeck": "Nuh Naci Yazgan Üniversitesi'nin eğitim-öğretim ve sınav yönetmeliğinde değişiklik yapıldı. Resmî Gazete, 14 Aralık 2026.",
+    "detailTitle": "Diş Hekimliği Fakültesi yönetmeliğinde değişiklik",
+    "detailSummary": "Nuh Naci Yazgan Üniversitesi Diş Hekimliği Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliğinde değişiklik yapıldı. Yönetmelik, 14 Aralık 2026 tarihli ve 33460 sayılı Resmî Gazete'de yayımlandı."
+   },
+   "item": {
+    "streamLabel": "Mevzuat",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-3.htm"
+   },
+   "src": "NUH NACİ YAZGAN ÜNİVERSİTESİ DİŞ HEKİMLİĞİ\nFAKÜLTESİ. 14 Aralık 2026, sayı 33460.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     true,
+     ""
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ],
+    [
+     "mevzuat_kunye",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "resmi-dis-kaynakta-yok",
+   "taslak": {
+    "coverTitle": "Diş Hekimliği Fakültesi yönetmeliği",
+    "coverDeck": "Nuh Naci Yazgan Üniversitesi'nin eğitim-öğretim ve sınav yönetmeliğinde değişiklik yapıldı. Resmî Gazete, 14 Aralık 2026.",
+    "detailTitle": "Diş Hekimliği Fakültesi yönetmeliğinde değişiklik",
+    "detailSummary": "Nuh Naci Yazgan Üniversitesi Diş Hekimliği Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliğinde değişiklik yapıldı. Yönetmelik, 14 Aralık 2026 tarihli ve 33460 sayılı Resmî Gazete'de yayımlandı."
+   },
+   "item": {
+    "streamLabel": "Mevzuat",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-3.htm"
+   },
+   "src": "NUH NACİ YAZGAN ÜNİVERSİTESİ SAĞLIK BİLİMLERİ. 14 Aralık 2026, sayı 33460.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     false,
+     "hekim"
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ],
+    [
+     "mevzuat_kunye",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- yasak_sozcuk: hekim (geçtiği alan: coverTitle, detailTitle, detailSummary). Bu sözcük tırnak içindeki özgün başlık, etkinlik veya kurum adı dahil HİÇBİR yerde geçemez; o adı tırnaksız, kendi sözlerinle anlat. \"hekim\" yerine \"doktor\" yaz (ör. \"doktorların hukuki sorumluluğu konulu toplantı\")."
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "resmi-dis-yanlis-alan-adi",
+   "taslak": {
+    "coverTitle": "Diş Hekimliği Fakültesi yönetmeliği",
+    "coverDeck": "Nuh Naci Yazgan Üniversitesi'nin eğitim-öğretim ve sınav yönetmeliğinde değişiklik yapıldı. Resmî Gazete, 14 Aralık 2026.",
+    "detailTitle": "Diş Hekimliği Fakültesi yönetmeliğinde değişiklik",
+    "detailSummary": "Nuh Naci Yazgan Üniversitesi Diş Hekimliği Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliğinde değişiklik yapıldı. Yönetmelik, 14 Aralık 2026 tarihli ve 33460 sayılı Resmî Gazete'de yayımlandı."
+   },
+   "item": {
+    "streamLabel": "Mevzuat",
+    "url": "https://resmigazete.gov.tr.example/ilan"
+   },
+   "src": "NUH NACİ YAZGAN ÜNİVERSİTESİ DİŞ HEKİMLİĞİ\nFAKÜLTESİ. 14 Aralık 2026, sayı 33460.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     false,
+     "hekim"
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ],
+    [
+     "mevzuat_kunye",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- yasak_sozcuk: hekim (geçtiği alan: coverTitle, detailTitle, detailSummary). Bu sözcük tırnak içindeki özgün başlık, etkinlik veya kurum adı dahil HİÇBİR yerde geçemez; o adı tırnaksız, kendi sözlerinle anlat. \"hekim\" yerine \"doktor\" yaz (ör. \"doktorların hukuki sorumluluğu konulu toplantı\")."
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "resmi-dis-yanlis-akis",
+   "taslak": {
+    "coverTitle": "Diş Hekimliği Fakültesi yönetmeliği",
+    "coverDeck": "Nuh Naci Yazgan Üniversitesi'nin eğitim-öğretim ve sınav yönetmeliğinde değişiklik yapıldı. Resmî Gazete, 14 Aralık 2026.",
+    "detailTitle": "Diş Hekimliği Fakültesi yönetmeliğinde değişiklik",
+    "detailSummary": "Nuh Naci Yazgan Üniversitesi Diş Hekimliği Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliğinde değişiklik yapıldı. Yönetmelik, 14 Aralık 2026 tarihli ve 33460 sayılı Resmî Gazete'de yayımlandı."
+   },
+   "item": {
+    "streamLabel": "Sektörel",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-3.htm"
+   },
+   "src": "NUH NACİ YAZGAN ÜNİVERSİTESİ DİŞ HEKİMLİĞİ\nFAKÜLTESİ. 14 Aralık 2026, sayı 33460.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     false,
+     "hekim"
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- yasak_sozcuk: hekim (geçtiği alan: coverTitle, detailTitle, detailSummary). Bu sözcük tırnak içindeki özgün başlık, etkinlik veya kurum adı dahil HİÇBİR yerde geçemez; o adı tırnaksız, kendi sözlerinle anlat. \"hekim\" yerine \"doktor\" yaz (ör. \"doktorların hukuki sorumluluğu konulu toplantı\")."
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "resmi-dis-disinda-hekim",
+   "taslak": {
+    "coverTitle": "Diş Hekimliği Fakültesi yönetmeliği",
+    "coverDeck": "Nuh Naci Yazgan Üniversitesi'nin eğitim-öğretim ve sınav yönetmeliğinde değişiklik yapıldı. Resmî Gazete, 14 Aralık 2026.",
+    "detailTitle": "Diş Hekimliği Fakültesi hekimlere seslendi",
+    "detailSummary": "Nuh Naci Yazgan Üniversitesi Diş Hekimliği Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliğinde değişiklik yapıldı. Yönetmelik, 14 Aralık 2026 tarihli ve 33460 sayılı Resmî Gazete'de yayımlandı."
+   },
+   "item": {
+    "streamLabel": "Mevzuat",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-3.htm"
+   },
+   "src": "NUH NACİ YAZGAN ÜNİVERSİTESİ DİŞ HEKİMLİĞİ\nFAKÜLTESİ. 14 Aralık 2026, sayı 33460.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     false,
+     "hekim"
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ],
+    [
+     "mevzuat_kunye",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- yasak_sozcuk: hekim (geçtiği alan: coverTitle, detailTitle, detailSummary). Bu sözcük tırnak içindeki özgün başlık, etkinlik veya kurum adı dahil HİÇBİR yerde geçemez; o adı tırnaksız, kendi sözlerinle anlat. \"hekim\" yerine \"doktor\" yaz (ör. \"doktorların hukuki sorumluluğu konulu toplantı\")."
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "resmi-dis-tam-sozcuk",
+   "taslak": {
+    "coverTitle": "Diş Hekimliği Fakültesi yönetmeliği",
+    "coverDeck": "Nuh Naci Yazgan Üniversitesi'nin eğitim-öğretim ve sınav yönetmeliğinde değişiklik yapıldı. Resmî Gazete, 14 Aralık 2026.",
+    "detailTitle": "Diş Hekimliği Fakültesinde değişiklik",
+    "detailSummary": "Nuh Naci Yazgan Üniversitesi Diş Hekimliği Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliğinde değişiklik yapıldı. Yönetmelik, 14 Aralık 2026 tarihli ve 33460 sayılı Resmî Gazete'de yayımlandı."
+   },
+   "item": {
+    "streamLabel": "Mevzuat",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-3.htm"
+   },
+   "src": "NUH NACİ YAZGAN ÜNİVERSİTESİ DİŞ HEKİMLİĞİ\nFAKÜLTESİ. 14 Aralık 2026, sayı 33460.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     false,
+     "hekim"
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ],
+    [
+     "mevzuat_kunye",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- yasak_sozcuk: hekim (geçtiği alan: coverTitle, detailTitle, detailSummary). Bu sözcük tırnak içindeki özgün başlık, etkinlik veya kurum adı dahil HİÇBİR yerde geçemez; o adı tırnaksız, kendi sözlerinle anlat. \"hekim\" yerine \"doktor\" yaz (ör. \"doktorların hukuki sorumluluğu konulu toplantı\")."
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
+   "ad": "resmi-dis-baska-yasak",
+   "taslak": {
+    "coverTitle": "Diş Hekimliği Fakültesi yönetmeliği",
+    "coverDeck": "Nuh Naci Yazgan Üniversitesi'nin eğitim-öğretim ve sınav yönetmeliğinde değişiklik yapıldı. Resmî Gazete, 14 Aralık 2026.",
+    "detailTitle": "Diş Hekimliği Fakültesi için mucize",
+    "detailSummary": "Nuh Naci Yazgan Üniversitesi Diş Hekimliği Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliğinde değişiklik yapıldı. Yönetmelik, 14 Aralık 2026 tarihli ve 33460 sayılı Resmî Gazete'de yayımlandı."
+   },
+   "item": {
+    "streamLabel": "Mevzuat",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-3.htm"
+   },
+   "src": "NUH NACİ YAZGAN ÜNİVERSİTESİ DİŞ HEKİMLİĞİ\nFAKÜLTESİ. 14 Aralık 2026, sayı 33460.",
+   "beklenen": [
+    [
+     "uzunluk",
+     true,
+     ""
+    ],
+    [
+     "sayilar",
+     true,
+     ""
+    ],
+    [
+     "temkin",
+     true,
+     ""
+    ],
+    [
+     "yasak_sozcuk",
+     false,
+     "mucize"
+    ],
+    [
+     "baglanti_yok",
+     true,
+     ""
+    ],
+    [
+     "ic_ses_yok",
+     true,
+     ""
+    ],
+    [
+     "kisi_adi_yok",
+     true,
+     ""
+    ],
+    [
+     "mevzuat_kunye",
+     true,
+     ""
+    ]
+   ],
+   "geriBildirim": [
+    "- yasak_sozcuk: mucize (geçtiği alan: detailTitle). Bu sözcük tırnak içindeki özgün başlık, etkinlik veya kurum adı dahil HİÇBİR yerde geçemez; o adı tırnaksız, kendi sözlerinle anlat."
+   ],
+   "kisaltilacak": [],
+   "kisaltmaMesaji": null
+  },
+  {
    "ad": "uzunluk-kisa",
    "taslak": {
     "coverTitle": "Yapay zekâ ve sağlık hukuku",

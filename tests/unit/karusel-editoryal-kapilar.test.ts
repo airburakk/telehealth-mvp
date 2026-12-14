@@ -24,6 +24,18 @@ describe("kapılar — Python eşliği", () => {
   it.each(vakalar.map((v) => [v.ad, v] as const))("geri bildirim: %s", (_ad, v) => {
     expect(kapiSorunlari(check(v.taslak, v.item, v.src), v.taslak)).toEqual(v.geriBildirim);
   });
+  it("resmî Diş Hekimliği Fakültesi adı geçer; genel yasaklar ve kaynak sınırı korunur", () => {
+    const gate = (ad: string) => {
+      const v = vakalar.find((x) => x.ad === ad)!;
+      return check(v.taslak, v.item, v.src).find(([name]) => name === "yasak_sozcuk");
+    };
+    const v = vakalar.find((x) => x.ad === "resmi-dis-fakultesi")!;
+    expect(passed(check(v.taslak, v.item, v.src, 6))).toBe(true);
+    for (const ad of ["kaynakta-yok", "yanlis-alan-adi", "yanlis-akis", "disinda-hekim", "tam-sozcuk"]) {
+      expect(gate("resmi-dis-" + ad), ad).toEqual(["yasak_sozcuk", false, "hekim"]);
+    }
+    expect(gate("resmi-dis-baska-yasak")).toEqual(["yasak_sozcuk", false, "mucize"]);
+  });
   it("uzunluk aşımı geri bildirimi kelime hedefi + kısaltma yolu içerir", () => {
     const v = vakalar.find((x) => x.ad === "uzun-coverdeck")!;
     expect(v.geriBildirim[0]).toBe("- uzunluk: coverDeck 141 karakter (18 kelime); sınır 125 karakter. En çok 12 kelime yaz → en az 6 kelime çıkar.");
