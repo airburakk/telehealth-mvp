@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import os
 import sys
 import time
@@ -162,14 +163,24 @@ def kapi_sorunlari(gates, e: dict) -> list[str]:
 
 
 def kisaltilacak_alanlar(gates, e: dict) -> list[str]:
-    """YALNIZ başarısız kapı "uzunluk" ise ve hiçbir alan alt sınırın altında değilse sınırı aşan alanlar (sabit sırada)."""
+    """Yalnız uzunluk kapısı veya tek başına kapak açıklaması taşması: hedef alanları döndürür."""
     kalan = [a for a, ok, _ in gates if not ok]
-    if kalan != ['uzunluk'] or any(len(e[k]) < kapilar.MIN_LEN[k] for k in kapilar.LIMITS):
+    if any(len(e[k]) < kapilar.MIN_LEN[k] for k in kapilar.LIMITS):
+        return []
+    if kalan == ['kapak_sigma'] and kapak_aciklama_hedefi(gates) is not None:
+        return ['coverDeck']
+    if kalan != ['uzunluk']:
         return []
     return [k for k in kapilar.LIMITS if len(e[k]) > kapilar.LIMITS[k]]
 
 
-def kisaltma_mesaji(e: dict, alanlar: list[str]) -> str:
+def kapak_aciklama_hedefi(gates) -> int | None:
+    ayrinti = next((d for ad, ok, d in gates if ad == 'kapak_sigma' and not ok), '')
+    es = re.fullmatch(r'coverDeck [1-6]\. konumda kapaktaki kutuya sığmıyor \(\d+ kelime\); bu konumda en çok (\d+) kelime → en az \d+ kelime çıkar$', ayrinti)
+    return int(es[1]) if es and int(es[1]) >= 3 else None
+
+
+def kisaltma_mesaji(e: dict, alanlar: list[str], gates=()) -> str:
     """Kısaltma çağrısının kullanıcı mesajı — hedef kelime, metnin kendi ortalama kelime uzunluğundan."""
     hedefler = []
     for k in alanlar:
@@ -314,7 +325,7 @@ def calistir(girdi: Path, cikti: Path, client, model: str) -> dict:
             kayit = lambda g: [{'ad': a, 'gecti': ok, 'ayrinti': d} for a, ok, d in g]  # noqa: E731
             kis = None
             alanlar = kisaltilacak_alanlar(gates, e)
-            if alanlar:   # yalnız uzunluk kaldıysa: ayrı çağrıda yalnız uzun alan kısaltılır (öteki alanlar KODDA korunur)
+            if alanlar:   # yalnız hedef alan kısalır; diğer alanlar korunur, bütün kapılar yeniden koşar
                 kis = {'alanlar': alanlar, 'taslak': e, 'kapilar': kayit(gates)}
                 try:
                     k = parse(SYSTEM_KISALT, kisaltma_mesaji(e, alanlar), Kisaltma).model_dump()
