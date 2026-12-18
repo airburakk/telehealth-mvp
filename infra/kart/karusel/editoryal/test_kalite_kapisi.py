@@ -107,6 +107,32 @@ class Kapi(unittest.TestCase):
         self.assertFalse(kk.muhur_dogrula(r, eb, kartlar[:7] + [kartlar[7] + b'x']))  # PNG sonradan değişti
         self.assertFalse(kk.muhur_dogrula({**r, 'karar': 'KALDI'}, eb, kartlar))
 
+    def test_baslik_karti_atlama_yalniz_iki_kayit_ve_olcum_uyusursa_gecer(self):
+        i = 2
+        taslak = {
+            'coverTitle': 'Ümraniye’de temsilci seçimi',
+            'coverDeck': 'Ümraniye Eğitim ve Araştırma Hastanesi’nde yeni dönem temsilciler belirlendi. Seçim 16 Aralık 2026’da yapıldı.',
+            'detailTitle': 'Ümraniye’de yeni dönem temsilci seçimi',
+            'detailSummary': 'Tam haber metni korunur.',
+        }
+        e_path = self.gun / 'editorial.json'
+        c_path = self.kart / 'QA.json'
+        a_path = self.gun / 'QA-editoryal.json'
+        jdegis(e_path, lambda d: d['items'][i].update(taslak))
+        jdegis(c_path, lambda d: d.update(editorialSha256=sha(e_path.read_bytes()), kapakAciklamasiAtlanan=[3]))
+
+        def a_yaz(d):
+            oge = d['ogeler'][i]
+            oge['taslak'] = taslak
+            oge['denemeler'][-1]['kapilar'].append(
+                {'ad': 'kapak_sigma', 'gecti': True, 'ayrinti': kk.KAPAK_YALNIZ_BASLIK})
+
+        self.kaldi('kapak açıklaması atlama kaydı')
+        jdegis(a_path, a_yaz)
+        self.assertEqual(self.karar()['karar'], 'GECTI')
+        jdegis(c_path, lambda d: d.update(kapakAciklamasiAtlanan=[4]))
+        self.kaldi('kapak açıklaması atlama kaydı')
+
     def test_metin_kapidan_sonra_degismis(self):
         jdegis(self.gun / 'editorial.json', lambda d: d['items'][2].update(detailTitle='Mucize tedavi'))
         self.kaldi('öğe 3: metin kapıdan SONRA değişmiş')

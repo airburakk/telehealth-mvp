@@ -10,7 +10,7 @@
 //     "rat" sözcük başı bulunur = 16.11 hatası geri gelir). Bu yüzden W = [\p{L}\p{N}_] bakışları kullanılır.
 //   · Python `len()` kod noktası sayar; JS `.length` UTF-16 birimi → `[...s].length`.
 
-import { kapakSigma } from "./kapak-sigma";
+import { kapakYerlesimKontrolu } from "./kapak-sigma";
 
 export type Taslak = { coverTitle: string; coverDeck: string; detailTitle: string; detailSummary: string };
 export type KapiItem = { streamLabel?: string; url?: string | null };
@@ -160,7 +160,7 @@ export function check(e: Taslak, item: KapiItem, src: string, konum?: number): K
   }
 
   // 7) kapak sığması (2026-11-26) — kapaktaki KONUMUNUN kutusuna sığıyor mu (kapak-sigma.ts). Konum verilmezse koşmaz.
-  if (konum !== undefined) out.push(["kapak_sigma", ...kapakSigma(e, konum)]);
+  if (konum !== undefined) out.push(["kapak_sigma", ...kapakYerlesimKontrolu(e, konum)]);
   return out;
 }
 

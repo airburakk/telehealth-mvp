@@ -105,3 +105,13 @@ def kapak_sigma(e: dict, konum: int) -> tuple[bool, str]:
         k = _en_cok_kelime(metin, lambda s: tamam(s, konum))
         sorun.append(f'{alan} {konum}. konumda {ne} ({w} kelime); bu konumda en çok {k} kelime → en az {w - k} kelime çıkar')
     return not sorun, '; '.join(sorun)
+
+KAPAK_YALNIZ_BASLIK = 'yalnız başlık: kapak açıklaması kutuya sığmadı'
+
+
+def kapak_yerlesim_kontrolu(e: dict, konum: int) -> tuple[bool, str]:
+    """Metni değiştirmez; yalnız taşan açıklamanın kapakta gösterilmemesine izin verir."""
+    sonuc = kapak_sigma(e, konum)
+    if sonuc[0] or not kapak_sigma({**e, 'coverDeck': ''}, konum)[0]:
+        return sonuc
+    return True, KAPAK_YALNIZ_BASLIK

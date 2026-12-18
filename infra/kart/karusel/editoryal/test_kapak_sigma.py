@@ -64,7 +64,8 @@ class Kurallar(unittest.TestCase):
              'detailSummary': 'x ' * 60}
         item = {'streamLabel': 'Sektörel', 'url': 'https://x'}
         self.assertNotIn('kapak_sigma', [a for a, _, _ in kapilar.check(e, item, 'x')])
-        self.assertEqual(('kapak_sigma', False), kapilar.check(e, item, 'x', 3)[-1][:2])
+        self.assertEqual(('kapak_sigma', True, ks.KAPAK_YALNIZ_BASLIK), kapilar.check(e, item, 'x', 3)[-1])
+        self.assertEqual(('kapak_sigma', False), kapilar.check({**e, 'coverTitle': 'very long title ' * 12}, item, 'x', 3)[-1][:2])
         self.assertEqual(('kapak_sigma', True, ''), kapilar.check(e, item, 'x', 4)[-1])
 
     def test_konumlar_cover_cagrilariyla_ayni(self):

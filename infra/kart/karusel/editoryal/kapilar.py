@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from kapak_sigma import kapak_sigma
+from kapak_sigma import kapak_yerlesim_kontrolu
 
 # coverTitle 44 → 52 (27.11): kapak_sigma (26.11) başlığın kapaktaki kutusuna sığmasını gerçek ölçümle denetliyor; 44 dar
 # bir vekildi (23.11 öğe 6: 45 karakterlik altı kelimelik başlık dört denemede de kısalmadı, gün KALDI).
@@ -146,7 +146,7 @@ def check(e: dict, item: dict, src: str, konum: int | None = None) -> list[tuple
     # 7) kapak sığması (2026-11-26) — kapaktaki KONUMUNUN kutusuna sığıyor mu (kapak_sigma.py). Konum verilmezse koşmaz
     #    (eşlik fikstürü + kalite kapısının yeniden üretim karşılaştırması konumsuz çağırır).
     if konum is not None:
-        out.append(('kapak_sigma', *kapak_sigma(e, konum)))
+        out.append(('kapak_sigma', *kapak_yerlesim_kontrolu(e, konum)))
     return out
 
 
