@@ -206,22 +206,31 @@ export function kapiSorunlari(gates: KapiSonucu[], e: Taslak): string[] {
 }
 
 /**
- * Kısaltma adımına uygun mu? YALNIZ başarısız kapı "uzunluk" ise ve hiçbir alan alt sınırın altında değilse sınırı aşan
+ * Kısaltma adımına uygun mu? Tek başına kapak açıklaması taşması ya da yalnız "uzunluk" sorunu varsa sınırı aşan
  * alanlar döner (sabit sırada); aksi hâlde boş (uret.py kisaltilacak_alanlar ile birebir; eşlik fikstürü kilitler).
  */
 export function kisaltilacakAlanlar(gates: KapiSonucu[], e: Taslak): (typeof ALANLAR)[number][] {
   const kalan = gates.filter(([, ok]) => !ok).map(([a]) => a);
-  if (kalan.length !== 1 || kalan[0] !== "uzunluk") return [];
   if (ALANLAR.some((k) => cpLen(e[k]) < MIN_LEN[k])) return [];
+  if (kalan.length === 1 && kalan[0] === "kapak_sigma" && kapakAciklamaHedefi(gates) !== undefined) return ["coverDeck"];
+  if (kalan.length !== 1 || kalan[0] !== "uzunluk") return [];
   return ALANLAR.filter((k) => cpLen(e[k]) > LIMITS[k]);
 }
 
+// Sadece tek taşan öğe açıklamaysa bulunduğu kutunun ölçülmüş hedefini kullan.
+function kapakAciklamaHedefi(gates: KapiSonucu[]): number | undefined {
+  const ayrinti = gates.find(([ad, ok]) => ad === "kapak_sigma" && !ok)?.[2] ?? "";
+  const es = /^coverDeck [1-6]\. konumda kapaktaki kutuya sığmıyor \(\d+ kelime\); bu konumda en çok (\d+) kelime → en az \d+ kelime çıkar$/u.exec(ayrinti);
+  return es && Number(es[1]) >= 3 ? Number(es[1]) : undefined;
+}
+
 /** Kısaltma çağrısının kullanıcı mesajı — hedef kelime, metnin kendi ortalama kelime uzunluğundan (uret.py ile birebir). */
-export function kisaltmaMesaji(e: Taslak, alanlar: readonly (typeof ALANLAR)[number][]): string {
+export function kisaltmaMesaji(e: Taslak, alanlar: readonly (typeof ALANLAR)[number][], gates: KapiSonucu[] = []): string {
   const hedefler = alanlar.map((k) => {
     const n = cpLen(e[k]);
     const w = kelimeSay(e[k]);
-    const hk = Math.max(3, Math.floor((HEDEF[k] * w) / n));
+    const normal = Math.max(3, Math.floor((HEDEF[k] * w) / n));
+    const hk = k === "coverDeck" ? Math.min(normal, kapakAciklamaHedefi(gates) ?? normal) : normal;
     return `- ${k}: ${n} karakter (${w} kelime); sınır ${LIMITS[k]} karakter. En çok ${hk} kelime yaz.`;
   }).join("\n");
   const metin = ALANLAR.map((k) => `- ${k}: ${e[k]}`).join("\n");
@@ -422,10 +431,10 @@ export async function calistir(edGirdi: unknown, o: CalistirSecenek): Promise<{ 
       const kayit = (g: KapiSonucu[]) => g.map(([ad, gecti, ayrinti]) => ({ ad, gecti, ayrinti }));
       let kisaltma: Kisaltma | undefined;
       const alanlar = kisaltilacakAlanlar(gates, e);
-      if (alanlar.length) {   // yalnız uzunluk kaldıysa: ayrı çağrıda yalnız uzun alan kısaltılır (öteki alanlar KODDA korunur)
+      if (alanlar.length) {   // yalnız hedef alan kısalır; diğer alanlar korunur, bütün kapılar yeniden koşar
         kisaltma = { alanlar, taslak: e, kapilar: kayit(gates) };
         try {
-          const k = taslakDogrula(await cagir(SYSTEM_KISALT, kisaltmaMesaji(e, alanlar), KISALTMA_TOOL));
+          const k = taslakDogrula(await cagir(SYSTEM_KISALT, kisaltmaMesaji(e, alanlar, gates), KISALTMA_TOOL));
           const yeni: Taslak = { ...e };
           for (const a of alanlar) yeni[a] = k[a];
           e = yeni;

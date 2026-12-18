@@ -10,6 +10,7 @@ import {
   calistir, DENEME_SAYISI, denemeMesaji, Hata, kisaltilacakAlanlar, kisaltmaMesaji, LEAD_CAPTION, ornekler, SYSTEM_DOGRULA,
   SYSTEM_KISALT, SYSTEM_URET, type Olustur,
 } from "@/lib/karusel-editoryal/uret";
+import { kapakSigma } from "@/lib/karusel-editoryal/kapak-sigma";
 import { type KapiSonucu, type Taslak } from "@/lib/karusel-editoryal/kapilar";
 import { collect, htmlText, sourceText, webGetir, type Getir } from "@/lib/karusel-editoryal/kaynak";
 
@@ -117,6 +118,67 @@ function kisaltan(o: { uzun: number; basarisiz?: boolean }) {
   };
   return { olustur, cagri: s.cagri, kisaltmaMesajlari };
 }
+
+describe("kapak açıklaması sığma düzeltmesi", () => {
+  const taslak: Taslak = {
+    ...E,
+    coverTitle: "Ümraniye’de temsilci seçimi",
+    coverDeck: "Ümraniye Eğitim ve Araştırma Hastanesi’nde yeni dönem temsilciler belirlendi. Seçim 16 Aralık 2026’da yapıldı.",
+  };
+  const kisa = "Ümraniye Eğitim ve Araştırma Hastanesi’nde yeni dönem temsilcileri 16 Aralık 2026’da seçildi.";
+
+  it("18 Aralık üçüncü yuva: yalnız coverDeck düzeltilir ve yeniden ölçülür", () => {
+    const sonuc = kapakSigma(taslak, 3);
+    const gates: KapiSonucu[] = [["kapak_sigma", ...sonuc]];
+    expect(sonuc).toEqual([false, "coverDeck 3. konumda kapaktaki kutuya sığmıyor (14 kelime); bu konumda en çok 13 kelime → en az 1 kelime çıkar"]);
+    expect(kisaltilacakAlanlar(gates, taslak)).toEqual(["coverDeck"]);
+    expect(kisaltmaMesaji(taslak, ["coverDeck"], gates)).toContain("En çok 11 kelime");
+    expect(kapakSigma({ ...taslak, coverDeck: kisa }, 3)[0]).toBe(true);
+    expect(kapakSigma({ ...taslak, coverDeck: `${taslak.coverDeck} ${taslak.coverDeck}` }, 3)[0]).toBe(false);
+  });
+
+  it("başlık taşması ve diğer kalite reddi bu yoldan geçmez", () => {
+    const gates: KapiSonucu[] = [["kapak_sigma", ...kapakSigma(taslak, 3)]];
+    expect(kisaltilacakAlanlar([...gates, ["iddia", false, "desteklenmiyor"]], taslak)).toEqual([]);
+    expect(kisaltilacakAlanlar([["kapak_sigma", false, "coverTitle 3. konumda kapakta açıklamanın üstüne biniyor"]], taslak)).toEqual([]);
+  });
+
+  it.each([true, false])("üretici değişen açıklamayı kapılara tekrar verir (%s)", async (iyi) => {
+    const s = sahte();
+    let oge = 0;
+    let istek = "";
+    const olustur: Olustur = async (p) => {
+      const ad = (p.tool_choice as { name: string }).name;
+      const u = String(p.messages[0].content);
+      if (ad === "submit_kisaltma") {
+        istek = u;
+        return mesaj({ ...E, coverTitle: "Yanlış değiştirilmiş başlık", coverDeck: iyi ? kisa : taslak.coverDeck });
+      }
+      const r = await s.olustur(p);
+      if (ad === "submit_taslak") {
+        oge = Number(/Başlık: Başlık (\d)/.exec(u)![1]);
+        if (oge === 3) return mesaj(taslak);
+      }
+      return r;
+    };
+    const kaynakli = edisyon();
+    const sayi = JSON.parse(kaynakli.rawBodyUtf8);
+    sayi.items[2].summaryLong = "Ümraniye Eğitim ve Araştırma Hastanesi’nde yeni dönem temsilci seçimi 16 Aralık 2026’da yapıldı.";
+    kaynakli.rawBodyUtf8 = JSON.stringify(sayi);
+    kaynakli.rawBodySha256 = createHash("sha256").update(kaynakli.rawBodyUtf8, "utf8").digest("hex");
+    const { qa } = await calistir(kaynakli, { olustur, getir: getirYok });
+    const sonuc = qa.ogeler[2];
+    expect(istek).toContain("En çok 11 kelime");
+    expect(sonuc.sonuc).toBe(iyi ? "GECTI" : "KALDI");
+    if (iyi) {
+      expect(sonuc.denemeler).toHaveLength(1);
+      expect(sonuc.taslak).toEqual({ ...taslak, coverDeck: kisa });
+    } else {
+      expect(sonuc.denemeler).toHaveLength(DENEME_SAYISI);
+      expect(sonuc.taslak).toBeNull();
+    }
+  });
+});
 
 describe("üretici", () => {
   it("yalnız uzunluk kalınca kısaltma adımı aynı denemede kurtarır; hedef dışı alan KODDA korunur", async () => {
