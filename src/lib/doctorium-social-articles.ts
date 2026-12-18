@@ -16,6 +16,7 @@ export const SOCIAL_ARTICLES_TITLE = 'Sosyal medyada yayımlanan yazılar';
 export const SOCIAL_ARTICLES_PATH = '/doktor/doctorium/sosyal-yazilar';
 
 const entries = [
+  ["2133948520746909861","2026-12-18T15:32:28.849Z","YLSY 2026: Tıp mezunları REBUS’ta hangi kodu seçmeli?","Tıp mezunları için 3374 kodu, REBUS tercih adımları ve 22 Aralık başvuru takvimi.","Doctorium Student"],
   ["2128845907042922595","2026-12-04T13:36:30.940Z","Yurt dışında klinik staj için son sınıfı beklemek şart mı?","Galway ve Trinity College Dublin’in 2027 yazı klinik stajları: uygunluk, belge hazırlığı ve başvuru ücretleri.","Doctorium Student"],
   ["2126359077898871058","2026-11-27T16:54:44.669Z","Tıp fakültesinde fırsatları son gün öğrenmemek için: Doctorium Student","Tıp öğrencilerinin burs, etkinlik ve mesleki fırsatları zamanında takip etmesine dair bir yazı.","Doctorium Student"],
   ["2123854771664589052","2026-11-20T19:03:31.535Z","Doctorium sizin için bu hafta neler yaptı?","Doctorium’da bir haftanın mesleki gündemine ve öne çıkan çalışmalara bakış.","Doctorium gündemi"],
