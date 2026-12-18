@@ -143,17 +143,13 @@ describe("kapak açıklaması sığma düzeltmesi", () => {
     expect(kisaltilacakAlanlar([["kapak_sigma", false, "coverTitle 3. konumda kapakta açıklamanın üstüne biniyor"]], taslak)).toEqual([]);
   });
 
-  it.each([true, false])("üretici değişen açıklamayı kapılara tekrar verir (%s)", async (iyi) => {
-    const s = sahte();
+  it.each([true, false])("taşan açıklama yalnız kapakta gizlenir; kaynak kapısı korunur (%s)", async (iyi) => {
+    const s = sahte({ kotu: iyi ? undefined : 3 });
     let oge = 0;
-    let istek = "";
     const olustur: Olustur = async (p) => {
       const ad = (p.tool_choice as { name: string }).name;
       const u = String(p.messages[0].content);
-      if (ad === "submit_kisaltma") {
-        istek = u;
-        return mesaj({ ...E, coverTitle: "Yanlış değiştirilmiş başlık", coverDeck: iyi ? kisa : taslak.coverDeck });
-      }
+      if (ad === "submit_kisaltma") throw Error("salt kapak taşması fazladan model çağrısı gerektirmez");
       const r = await s.olustur(p);
       if (ad === "submit_taslak") {
         oge = Number(/Başlık: Başlık (\d)/.exec(u)![1]);
@@ -166,16 +162,20 @@ describe("kapak açıklaması sığma düzeltmesi", () => {
     sayi.items[2].summaryLong = "Ümraniye Eğitim ve Araştırma Hastanesi’nde yeni dönem temsilci seçimi 16 Aralık 2026’da yapıldı.";
     kaynakli.rawBodyUtf8 = JSON.stringify(sayi);
     kaynakli.rawBodySha256 = createHash("sha256").update(kaynakli.rawBodyUtf8, "utf8").digest("hex");
-    const { qa } = await calistir(kaynakli, { olustur, getir: getirYok });
+    const { qa, editorial } = await calistir(kaynakli, { olustur, getir: getirYok });
     const sonuc = qa.ogeler[2];
-    expect(istek).toContain("En çok 11 kelime");
     expect(sonuc.sonuc).toBe(iyi ? "GECTI" : "KALDI");
     if (iyi) {
       expect(sonuc.denemeler).toHaveLength(1);
-      expect(sonuc.taslak).toEqual({ ...taslak, coverDeck: kisa });
+      expect(sonuc.taslak).toEqual(taslak);
+      expect(editorial?.items[2].coverDeck).toBe(taslak.coverDeck);
+      expect(sonuc.denemeler[0]).toMatchObject({
+        kapilar: expect.arrayContaining([{ ad: "kapak_sigma", gecti: true, ayrinti: "yalnız başlık: kapak açıklaması kutuya sığmadı" }]),
+      });
     } else {
       expect(sonuc.denemeler).toHaveLength(DENEME_SAYISI);
       expect(sonuc.taslak).toBeNull();
+      expect(editorial).toBeNull();
     }
   });
 });

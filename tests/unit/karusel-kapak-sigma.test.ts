@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import eslik from "./karusel-kapak-sigma-eslik.json";
 import { check } from "@/lib/karusel-editoryal/kapilar";
-import { kapakSigma, KONUMLAR, yerlesim } from "@/lib/karusel-editoryal/kapak-sigma";
+import { kapakSigma, KONUMLAR, yerlesim, KAPAK_YALNIZ_BASLIK } from "@/lib/karusel-editoryal/kapak-sigma";
 import { kapiSorunlari } from "@/lib/karusel-editoryal/uret";
 import type { Taslak } from "@/lib/karusel-editoryal/kapilar";
 
@@ -33,7 +33,12 @@ describe("kapak sığma — Python eşliği", () => {
     const t = eslik.geriBildirim.taslak as Taslak;
     const oge = { streamLabel: "Sektörel", url: "https://x" };
     for (const [k, beklenen] of Object.entries(eslik.geriBildirim.konumlar)) {
-      expect(kapiSorunlari(check(t, oge, "x", Number(k)), t)).toEqual(beklenen);
+      const n = Number(k);
+      const gates = check(t, oge, "x", n);
+      const deckOnly = !kapakSigma(t, n)[0] && kapakSigma({ ...t, coverDeck: "" }, n)[0];
+      expect(kapiSorunlari(gates, t)).toEqual(deckOnly ? beklenen.filter((line) => !line.startsWith("- kapak_sigma:")) : beklenen);
+      if (deckOnly) expect(gates.at(-1)).toEqual(["kapak_sigma", true, KAPAK_YALNIZ_BASLIK]);
+      expect(check({ ...t, coverTitle: "very long title ".repeat(12) }, oge, "x", n).at(-1)?.slice(0, 2)).toEqual(["kapak_sigma", false]);
     }
     expect(check(t, oge, "x").map(([a]) => a)).not.toContain("kapak_sigma");   // konumsuz çağrı (eski davranış)
   });

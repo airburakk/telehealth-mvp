@@ -107,3 +107,12 @@ export function kapakSigma(e: { coverTitle: string; coverDeck: string }, konum: 
   }
   return [sorun.length === 0, sorun.join("; ")];
 }
+
+export const KAPAK_YALNIZ_BASLIK = "yalnız başlık: kapak açıklaması kutuya sığmadı";
+
+/** Metni değiştirmez. Açıklama tek engelse yazıyı yalnız kapakta göstermemeye izin verir. */
+export function kapakYerlesimKontrolu(e: { coverTitle: string; coverDeck: string }, konum: number): [boolean, string] {
+  const sonuc = kapakSigma(e, konum);
+  if (sonuc[0] || !kapakSigma({ ...e, coverDeck: "" }, konum)[0]) return sonuc;
+  return [true, KAPAK_YALNIZ_BASLIK];
+}

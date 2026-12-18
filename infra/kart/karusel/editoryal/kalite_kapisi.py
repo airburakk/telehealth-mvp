@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kapak_sigma import KAPAK_YALNIZ_BASLIK, kapak_yerlesim_kontrolu  # noqa: E402
 import ictihat  # noqa: E402  (içtihat şablonu — model yok; metin burada yeniden üretilip karşılaştırılır)
 
 GORSEL_ADLARI = ['kapak'] + [f'haber-{i}' for i in range(1, 7)]
@@ -107,10 +108,19 @@ def degerlendir(gun_dir: Path, kart_dir: Path, edition_path: Path, kutuphane: fr
     k(len(items) == 6 and len(ogeler) == 6, f'editoryal 6/6 değil ({len(items)} metin, {len(ogeler)} kayıt)')
     k([i.get('sourceUrl') for i in items] == ed_urls, 'editoryal sıra/URL edisyonla uyuşmuyor')
     alanlar = ('coverTitle', 'coverDeck', 'detailTitle', 'detailSummary')
+    izinli_kapak_atlamalari = []
     for n, (it, og) in enumerate(zip(items, ogeler), 1):
         son = (og.get('denemeler') or [{}])[-1]
         k(og.get('sonuc') == 'GECTI' and son.get('sonuc') == 'GECTI', f'öğe {n}: editoryal kapıdan geçmedi')
         k(all(x.get('gecti') for x in son.get('kapilar', [])) and bool(son.get('kapilar')), f'öğe {n}: deterministik kapı kaydı eksik/kırık')
+        if any(x.get('ad') == 'kapak_sigma' and x.get('ayrinti') == KAPAK_YALNIZ_BASLIK
+               for x in son.get('kapilar', [])):
+            if n <= 6 and all(isinstance(it.get(a), str) for a in ('coverDeck', 'coverTitle')):
+                k(kapak_yerlesim_kontrolu(it, n) == (True, KAPAK_YALNIZ_BASLIK),
+                  f'öğe {n}: yalnız başlık kararı ölçümle uyuşmuyor')
+                izinli_kapak_atlamalari.append(n)
+            else:
+                sorunlar.append(f'öğe {n}: yalnız başlık kaydı geçersiz')
         ed_item = ed_items[n - 1] if n <= len(ed_items) else {}
         k('itemId' not in it or it['itemId'] == ed_item.get('id'), f'öğe {n}: editoryal kimlik edisyonla uyuşmuyor')
         if not ed_item.get('url'):   # bağlantısız öğe yalnız kimlikle eşleşir (render.py eslestir ile aynı kural)
@@ -148,6 +158,8 @@ def degerlendir(gun_dir: Path, kart_dir: Path, edition_path: Path, kutuphane: fr
     k(qa_c.get('day') == gun and qa_c.get('editionRawSha256') == ed_sha, 'çizim başka bir gün/edisyona ait')
     k(qa_c.get('editorialSha256') == sha(ed_bayt), 'çizim bu editorial.json ile yapılmamış')
     k(qa_c.get('closing') == KAPANIS_TAMAM, f"kapanış kilidi: {qa_c.get('closing', 'kayıt yok')}")
+    k(qa_c.get('kapakAciklamasiAtlanan', []) == izinli_kapak_atlamalari,
+      'kapak açıklaması atlama kaydı editoryal kararla uyuşmuyor')
     kart_img = {c.get('card'): c.get('imageSha256') for c in qa_c.get('cards', [])}
     for n, ad in enumerate(GORSEL_ADLARI[1:], 2):
         k(kart_img.get(n) == kabul_sha.get(ad), f'kart {n:02d}: çizimdeki görsel denetlenen görsel değil')

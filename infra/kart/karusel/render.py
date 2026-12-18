@@ -26,6 +26,7 @@ sys.dont_write_bytecode = True
 from PIL import Image, ImageOps, features  # noqa: E402
 import newspaper_cover as nc  # noqa: E402
 import details_renderer as dr  # noqa: E402
+from editoryal.kapak_sigma import KAPAK_YALNIZ_BASLIK, kapak_yerlesim_kontrolu  # noqa: E402
 
 IMG_BOTTOM = 1040      # görselin alt sınırı (hariç) — onaylı kartlarda 1039. satır
 IMG_GAP = 44           # özetin son satır adımından görsele boşluk (onaylı kartlarda ölçüldü)
@@ -153,6 +154,21 @@ def detail(payload, girdi, index, it, e):
     return image, {'titleSize': ts, 'summarySize': ss, 'imageBox': [72, top, 936, IMG_BOTTOM - top]}
 
 
+def kapak_yazi_plani(yayin_ogeleri: list[dict]) -> tuple[list[str], list[int]]:
+    """Yalnız kapak çiziminin açıklamasını atlar; editoryal girdi ve ayrıntı slaytları değişmez."""
+    kapak_bos = []
+    kapak_aciklamalari = []
+    for n, e in enumerate(yayin_ogeleri, 1):
+        tamam, ayrinti = kapak_yerlesim_kontrolu(e, n)
+        if not tamam:
+            raise Hata(f'öğe {n}: {ayrinti}')
+        sadece_baslik = ayrinti == KAPAK_YALNIZ_BASLIK
+        if sadece_baslik:
+            kapak_bos.append(n)
+        kapak_aciklamalari.append('' if sadece_baslik else e['coverDeck'])
+    return kapak_aciklamalari, kapak_bos
+
+
 def render(girdi: Path, out: Path) -> dict:
     day, ed, items, edit = load(girdi)
     payload = {'day': day, 'draft': False, 'testOnly': False}
@@ -162,11 +178,12 @@ def render(girdi: Path, out: Path) -> dict:
         cards[i + 2] = im
         qa_cards.append({'card': i + 2, 'itemId': it['id'], 'sourceUrl': it.get('url'), 'detailTitle': e['detailTitle'],
                          'image': e['image'], 'imageSha256': sha(image_path(girdi, e['image']).read_bytes()), **lay})
+    kapak_aciklamalari, kapak_bos = kapak_yazi_plani(edit['items'])
     cover, _ = nc.cover([e['coverTitle'] for e in edit['items']], issue_day=day,
                         lead_image_path=str(image_path(girdi, edit['leadImage']['path'])),
                         lead_image_caption=edit['leadImage']['caption'],
                         categories=[e['coverCategory'] for e in edit['items']], draft=False,
-                        decks=[e['coverDeck'] for e in edit['items']])
+                        decks=kapak_aciklamalari)
     cards[1] = cover
     try:
         cards[8], _ = dr._closing_master()
@@ -190,7 +207,7 @@ def render(girdi: Path, out: Path) -> dict:
     qa = {'safeToPublish': False, 'day': day, 'editionRawSha256': ed['rawBodySha256'],
           'editorialSha256': sha((girdi / 'editorial.json').read_bytes()),
           'closing': 'ana kopya piksel hash\'i birebir tuttu', 'raqm': features.check('raqm'),
-          'cards': qa_cards, 'files': files,
+          'cards': qa_cards, 'files': files, 'kapakAciklamasiAtlanan': kapak_bos,
           'notes': ['Yayın kararı bu çizicinin işi değildir (kalite kapısı ayrı adım).']}
     (out / 'QA.json').write_text(json.dumps(qa, ensure_ascii=False, indent=2), encoding='utf-8')
     return qa
