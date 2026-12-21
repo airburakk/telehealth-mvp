@@ -25,6 +25,9 @@ export const VARSAYILAN_CIZICI = path.join(HERE, "..", "karusel", "render.py");
 export const KARUSEL_SINIR = { govdeBayt: 40 * 1024 * 1024, gorselBayt: 8 * 1024 * 1024, ciziciMs: 180_000, cikti: 64 * 1024 };
 export const GORSEL_ADLARI = ["kapak.png", "haber-1.png", "haber-2.png", "haber-3.png", "haber-4.png", "haber-5.png", "haber-6.png"];
 const GUN_RE = /^\d{4}-\d{2}-\d{2}$/;
+const SOSYAL_DOSYALAR = ["X-01.png", "X-02.png", "X-03.png", "X-04.png", "LinkedIn.pdf"];
+const SOSYAL_PAKETCI = path.join(HERE, "..", "karusel", "package_social.py");
+const sha256 = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const SAKLA = 7; // gün klasörü sayısı (arşiv sunucu tarafında n8n'in işi — burası yalnız yayın için geçici depo)
 const DOSYA_RE = /^0[1-8]\.png$/;
 const PNG_IMZA = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -120,7 +123,7 @@ const sonSatirJson = (s) => {
  * @param {(girdi:string, cikti:string, edition:string) => Promise<{kod:number, stdout:string, stderr:string}>} [o.kapici]  test için sahte kapı
  * @param {(m:string)=>void} [o.log]
  */
-export function createKarusel({ dir, token, mesgul = () => false, cizici = pythonCizici(VARSAYILAN_CIZICI), kapici = pythonKapi(VARSAYILAN_KAPI), log = () => {} }) {
+export function createKarusel({ dir, token, mesgul = () => false, cizici = pythonCizici(VARSAYILAN_CIZICI), kapici = pythonKapi(VARSAYILAN_KAPI), log = () => {}, sosyalPaket = process.env.KARUSEL_SOSYAL_PAKET === "1" }) {
   const kok = path.join(dir, "karusel");
   const gunDizini = (gun) => path.join(kok, gun);
   let calisiyor = false;
@@ -194,6 +197,22 @@ export function createKarusel({ dir, token, mesgul = () => false, cizici = pytho
         fs.writeFileSync(path.join(cikti, "kapi.json"), JSON.stringify(kapi));
         log(`karusel ${g.gun}: kapı ${kapi.karar}${gecti ? "" : ` — ${kapi.sorunlar.slice(0, 3).join(" · ")}`}`);
       }
+      // Derivatives are optional; failure never changes the existing Instagram gate.
+      let sosyal = null;
+      if (sosyalPaket && kapi?.karar === "GECTI") {
+        const paketDir = path.join(cikti, "sosyal");
+        try {
+          await new Promise((resolve, reject) => execFile("python3",
+            [SOSYAL_PAKETCI, cikti, path.join(girdi, "editorial.json"), g.gun, paketDir],
+            { timeout: 30_000, maxBuffer: KARUSEL_SINIR.cikti },
+            (err) => err ? reject(err) : resolve()));
+          sosyal = { manifestSha256: sha256(fs.readFileSync(path.join(paketDir, "manifest.json"))) };
+          log(`karusel ${g.gun}: sosyal paket hazır`);
+        } catch (e) {
+          fs.rmSync(paketDir, { recursive: true, force: true });
+          log(`karusel ${g.gun}: sosyal paket üretilmedi (${e?.code ?? "hata"}); Instagram kapısı değişmedi`);
+        }
+      }
       // Yayına hazır klasör: önce eskisini kenara al, sonra yenisini yerine koy; bitti.json EN SON yazılır (yarım iş görünmez).
       // Eski günün kapi.json'u klasörle birlikte gider → kapısız yeniden çizim eski GEÇTİ kararını TAŞIMAZ.
       const hedef = gunDizini(g.gun);
@@ -201,7 +220,7 @@ export function createKarusel({ dir, token, mesgul = () => false, cizici = pytho
       if (fs.existsSync(hedef)) fs.renameSync(hedef, eski);
       fs.renameSync(cikti, hedef);
       fs.writeFileSync(path.join(hedef, "bitti.json"), JSON.stringify({ gun: g.gun, olusturuldu: new Date().toISOString(), dosyalar,
-        kapi: kapi ? { karar: kapi.karar, muhur: kapi.muhur } : null }));
+        kapi: kapi ? { karar: kapi.karar, muhur: kapi.muhur } : null, ...(sosyal ? { sosyal } : {}) }));
       fs.rmSync(eski, { recursive: true, force: true });
       try { eskileriTemizle(g.gun); } catch (e) { log(`karusel: eski günler temizlenemedi: ${e?.message ?? e}`); }
       log(`karusel ${g.gun}: 8 kart çizildi (${Date.now() - t0} ms)`);
@@ -239,6 +258,65 @@ export function createKarusel({ dir, token, mesgul = () => false, cizici = pytho
     }
   }
 
+  // A claim is recorded before a publication mutation. Never clear automatically:
+  // unresolved or interrupted submissions remain blocked across restarts.
+  // This ledger is intentionally OUTSIDE the rotating image directories.
+  function yayinClaim(req, res, rest) {
+    if (!token || !sosyalPaket) return json(res,503,{hata:"sosyal yayın kilidi kapalı"});
+    if (!yetkili(req.headers.authorization,token)) return json(res,401,{hata:"yetkisiz"});
+    const [gun,kanal,...extra]=rest.split("/");
+    const bugun=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    if (extra.length || !gunGecerli(gun) || gun!==bugun || !["x","linkedin"].includes(kanal)) return json(res,400,{hata:"yalnız sabah seçkisi, bugün ve bilinen kanal"});
+    const dir=path.join(kok,"yayin-kilit","morning-selection");
+    const file=path.join(dir,`${gun}-${kanal}.json`);
+    try {
+      fs.mkdirSync(dir,{recursive:true});
+      const fd=fs.openSync(file,"wx",0o600);
+      try {
+        fs.writeFileSync(fd,JSON.stringify({family:"morning-selection",day:gun,channel:kanal,state:"PENDING",claimedAt:new Date().toISOString()}));
+        fs.fsyncSync(fd);
+      } finally { fs.closeSync(fd); }
+      // Persist the directory entry as well, so a crash cannot free the claim.
+      const dfd=fs.openSync(dir,"r");
+      try { fs.fsyncSync(dfd); } finally { fs.closeSync(dfd); }
+      return json(res,200,{claimed:true,day:gun,channel:kanal});
+    } catch(e) {
+      if(e?.code==="EEXIST") return json(res,409,{claimed:false,hata:"bu sayı/kanal için daha önce yayın girişimi var; doğrula, yeniden gönderme"});
+      return json(res,500,{claimed:false,hata:"yayın kilidi doğrulanamadı"});
+    }
+  }
+
+  /** Private derivative files; reject any bad day, seal, source or output hash. */
+  async function sosyalGonder(req, res, rest) {
+    if (!token || !sosyalPaket) return json(res, 503, { hata: "sosyal paket kapalı" });
+    if (!yetkili(req.headers.authorization, token)) return json(res, 401, { hata: "yetkisiz" });
+    const [gun, ad, ...extra] = rest.split("/");
+    if (extra.length || !gunGecerli(gun) || !["manifest.json", ...SOSYAL_DOSYALAR].includes(ad)) return json(res, 404, { hata: "yok" });
+    try {
+      const gunDir = gunDizini(gun);
+      const marker = markerOku(gun);
+      const dir = path.join(gunDir, "sosyal");
+      const manifestBytes = fs.readFileSync(path.join(dir, "manifest.json"));
+      if (marker?.gun !== gun || marker?.kapi?.karar !== "GECTI" || marker?.sosyal?.manifestSha256 !== sha256(manifestBytes)) throw new Error("marker");
+      const m = JSON.parse(manifestBytes);
+      const k = JSON.parse(fs.readFileSync(path.join(gunDir,"kapi.json"),"utf8"));
+      if (m.day !== gun || m.family !== "morning-selection" || m.muhur !== marker.kapi.muhur ||
+          k.day !== gun || k.karar !== "GECTI" || k.muhur !== m.muhur || m.xCount !== 4 || m.pdfPages !== 8) throw new Error("seal");
+      for (let i = 1; i <= 8; i++) {
+        const n = `${String(i).padStart(2,"0")}.png`;
+        const h = sha256(fs.readFileSync(path.join(gunDir,n)));
+        if (m.sourceHashes[n] !== h || k.baglar.kartlar[n] !== h || marker.dosyalar.find(d => d.ad === n)?.sha256 !== h) throw new Error("source hash");
+      }
+      for (const n of SOSYAL_DOSYALAR) {
+        const b=fs.readFileSync(path.join(dir,n));
+        if (m.files[n].size !== b.length || m.files[n].sha256 !== sha256(b)) throw new Error("output hash");
+      }
+      const b=ad==="manifest.json" ? manifestBytes : fs.readFileSync(path.join(dir,ad));
+      res.writeHead(200, {"Content-Type":ad.endsWith(".png")?"image/png":ad.endsWith(".pdf")?"application/pdf":"application/json; charset=utf-8", "Content-Length":b.length, "Cache-Control":"no-store"});
+      return res.end(b);
+    } catch { return json(res,404,{hata:"sosyal paket yok veya doğrulanamadı"}); }
+  }
+
   /** `/karusel/uret` · `/karusel/dosya/*` · `/karusel/kapi/*` dışındaki URL'lerde false döner (çağıran kendi yoluna devam eder). */
   async function handle(req, res) {
     let url;
@@ -252,6 +330,18 @@ export function createKarusel({ dir, token, mesgul = () => false, cizici = pytho
     if (p.startsWith("/karusel/dosya/")) {
       if (req.method !== "GET" && req.method !== "HEAD") { req.resume(); res.setHeader("Allow", "GET, HEAD"); json(res, 405, { hata: "yöntem desteklenmiyor" }); return true; }
       await dosyaGonder(req, res, p.slice("/karusel/dosya/".length));
+      return true;
+    }
+    if (p.startsWith("/karusel/yayin-claim/")) {
+      req.resume();
+      if (req.method !== "POST") { res.setHeader("Allow","POST"); json(res,405,{hata:"yöntem desteklenmiyor"}); return true; }
+      yayinClaim(req,res,p.slice("/karusel/yayin-claim/".length));
+      return true;
+    }
+    if (p.startsWith("/karusel/sosyal/")) {
+      req.resume();
+      if (req.method !== "GET") { res.setHeader("Allow","GET"); json(res,405,{hata:"yöntem desteklenmiyor"}); return true; }
+      await sosyalGonder(req,res,p.slice("/karusel/sosyal/".length));
       return true;
     }
     if (p.startsWith("/karusel/kapi/")) {
