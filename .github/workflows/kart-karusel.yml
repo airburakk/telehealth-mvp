@@ -44,7 +44,7 @@ jobs:
 
       - name: Uçtan uca — POST /karusel/uret
         run: |
-          docker run -d --name kart -p 3000:3000 -e SOCIAL_DIGEST_TOKEN="$CI_JETON" kart-ci
+          docker run -d --name kart -p 3000:3000 -e SOCIAL_DIGEST_TOKEN="$CI_JETON" -e KARUSEL_SOSYAL_PAKET=1 kart-ci
           for i in $(seq 1 30); do curl -fsS http://localhost:3000/saglik >/dev/null 2>&1 && break; sleep 1; done
           python3 - <<'PY'
           import base64, json, os, pathlib
@@ -128,6 +128,38 @@ jobs:
           assert kk.muhur_dogrula(k["kapi"], ed, kartlar), "mühür indirilen dosyalarla tutmadı"
           assert not kk.muhur_dogrula(k["kapi"], ed, kartlar[:7] + [kartlar[7] + b"x"])
           print("kapı: GEÇTİ · mühür indirilen 8 dosya + editorial ile yeniden doğrulandı · tek bayt değişikliği reddedildi")
+          PY
+
+      - name: Sosyal paket ve kaynak doğrulama (YAYIN YOK)
+        run: |
+          set -e
+          docker exec kart python3 /app/karusel/test_package_social.py
+          prefix=http://localhost:3000/karusel/sosyal/2026-11-14
+          [ "$(curl -s -o /dev/null -w '%{http_code}' "$prefix/manifest.json")" = 401 ]
+          day=$(TZ=Europe/Istanbul date +%F)
+          claim=http://localhost:3000/karusel/yayin-claim/$day
+          [ "$(curl -s -X POST -o /dev/null -w '%{http_code}' "$claim/x")" = 401 ]
+          [ "$(curl -s -X POST -H "Authorization: Bearer $CI_JETON" -o /dev/null -w '%{http_code}' "$claim/x")" = 200 ]
+          [ "$(curl -s -X POST -H "Authorization: Bearer $CI_JETON" -o /dev/null -w '%{http_code}' "$claim/x")" = 409 ]
+          [ "$(curl -s -X POST -H "Authorization: Bearer $CI_JETON" -o /dev/null -w '%{http_code}' "$claim/linkedin")" = 200 ]
+          mkdir -p cikti/sosyal
+          for n in manifest.json X-01.png X-02.png X-03.png X-04.png LinkedIn.pdf; do
+            curl -fsS -H "Authorization: Bearer $CI_JETON" -o "cikti/sosyal/$n" "$prefix/$n"
+          done
+          python3 - <<'PY'
+          import json, hashlib, pathlib, struct
+          root=pathlib.Path("cikti/sosyal")
+          m=json.loads((root/"manifest.json").read_text())
+          assert m["day"]=="2026-11-14" and m["xCount"]==4 and m["pdfPages"]==8
+          assert (root/"X-01.png").read_bytes()==pathlib.Path("cikti/kapi/01.png").read_bytes()
+          for n,meta in m["files"].items():
+              data=(root/n).read_bytes()
+              assert hashlib.sha256(data).hexdigest()==meta["sha256"] and len(data)==meta["size"]
+              if n.startswith("X-"):
+                  assert len(data)<5_000_000
+                  assert struct.unpack(">II", data[16:24])==((1080,1350) if n=="X-01.png" else (1080,1920))
+          pdf=(root/"LinkedIn.pdf").read_bytes()
+          assert pdf.startswith(b"%PDF-") and pdf.count(b"/Type /Page ")==8
           PY
 
       - name: Konteyner günlüğü
