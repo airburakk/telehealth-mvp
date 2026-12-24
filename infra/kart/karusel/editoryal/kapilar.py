@@ -89,7 +89,7 @@ def check(e: dict, item: dict, src: str, konum: int | None = None) -> list[tuple
     ft, fs = _fold(text), _fold(src)
 
     # 1) uzunluk
-    bad = [f'{k}={len(e[k])}' for k in LIMITS if not (MIN_LEN[k] <= len(e[k]) <= LIMITS[k])]
+    bad = [f'{k}={len(e[k])}' for k in LIMITS if not (k == 'coverDeck' and e[k] == '' and konum is not None) and not (MIN_LEN[k] <= len(e[k]) <= LIMITS[k])]
     out.append(('uzunluk', not bad, ', '.join(bad)))
 
     # 2) sayı kapısı — metindeki her sayı kaynakta (aynı biçimde ya da nokta/virgül eşdeğeriyle) geçmeli

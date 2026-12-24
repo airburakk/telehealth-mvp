@@ -34,6 +34,14 @@ class Kapilar(unittest.TestCase):
         self.assertFalse(temkin('In vitro fertilization outcomes and granulosa cells.'))
         self.assertFalse(temkin('An in vitro assay of embryo culture media.'))
 
+    def test_optional_overlong_deck(self):
+        e = dict(E, coverTitle='Ergen omurga cerrahisinde dijital destek', coverDeck='430 ergenle randomize çalışma: ameliyat öncesi eğitim ve sonrası uygulama kullanımı, ağrının günlük yaşama etkisinde daha uzun süreli iyileşmeyle ilişkilendi.')
+        adjusted = uret.kapak_aciklamasini_uyarla(e, 2)
+        self.assertEqual(adjusted, dict(e, coverDeck=''))
+        self.assertTrue(all(ok for _, ok, _ in kapilar.check(adjusted, {'streamLabel':'Sektörel'}, '430', 2)))
+        self.assertFalse(kapi(dict(adjusted, detailSummary='Kısa.'), '430')['uzunluk'])
+        self.assertFalse(kapi(dict(adjusted, detailSummary=E['detailSummary']+' 99999'), '430')['sayilar'])
+
     def test_temkin_sozcuk_siniri(self):   # 16.11: kaynakçadaki "Fırat Üniversitesi" 'rat ' sanılıyordu
         self.assertTrue(kapi(E, 'Fırat Üniversitesi Doğu Araştırmaları Dergisi (2007).', 'Arşivden Doktrin')['temkin'])
         for s in ('Bulgu farelerde gözlendi.', 'Treated rat model.', 'Kanser hücrelerinde etki.', 'Study in mice.'):

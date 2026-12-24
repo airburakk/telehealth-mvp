@@ -112,6 +112,8 @@ KAPAK_YALNIZ_BASLIK = 'yalnız başlık: kapak açıklaması kutuya sığmadı'
 def kapak_yerlesim_kontrolu(e: dict, konum: int) -> tuple[bool, str]:
     """Metni değiştirmez; yalnız taşan açıklamanın kapakta gösterilmemesine izin verir."""
     sonuc = kapak_sigma(e, konum)
+    if e['coverDeck'] == '' and sonuc[0]:
+        return True, KAPAK_YALNIZ_BASLIK
     if sonuc[0] or not kapak_sigma({**e, 'coverDeck': ''}, konum)[0]:
         return sonuc
     return True, KAPAK_YALNIZ_BASLIK
