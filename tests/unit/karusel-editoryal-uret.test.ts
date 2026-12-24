@@ -328,3 +328,32 @@ describe("kaynak toplayıcı", () => {
     expect(p.fetched).toBe("Resmî başlık: OT\nKısa ad: AC\nFaz: PHASE3\nDurum: RECRUITING\nÖzet: BS\nKol: A — i1, i2\nBirincil sonlanım: OS");
   });
 });
+
+
+describe("24 December overlong deck fallback", () => {
+  it.each([true, false])("omits optional deck before verification; detail claim gate remains (%s)", async (supported) => {
+    const s = sahte({ kotu: supported ? undefined : 2 });
+    const long = { ...E, coverTitle: "Ergen omurga cerrahisinde dijital destek", coverDeck: "430 ergenle randomize çalışma: ameliyat öncesi eğitim ve sonrası uygulama kullanımı, ağrının günlük yaşama etkisinde daha uzun süreli iyileşmeyle ilişkilendi." };
+    let row = 0;
+    const create: Olustur = async (p) => {
+      const ad = (p.tool_choice as { name: string }).name;
+      if (ad === "submit_kisaltma") throw Error("optional deck must not require paid shortening");
+      const result = await s.olustur(p);
+      if (ad === "submit_taslak") { row++; if (row === 2 || (!supported && row <= 5 && row >= 2)) return mesaj(long); }
+      if (ad === "submit_dogrulama" && row === 2) {
+        const json = String(p.messages[0].content).split("DENETLENECEK METİN:\n").at(-1)!;
+        expect(JSON.parse(json)).toEqual({ ...long, coverDeck: "" });
+      }
+      return result;
+    };
+    const fixture = edisyon();
+    const body = JSON.parse(fixture.rawBodyUtf8);
+    body.items[1].summaryLong += " 430 ergen randomize çalışmaya alındı.";
+    fixture.rawBodyUtf8 = JSON.stringify(body);
+    fixture.rawBodySha256 = createHash("sha256").update(fixture.rawBodyUtf8, "utf8").digest("hex");
+    const result = await calistir(fixture, { olustur: create, getir: getirYok });
+    expect(result.qa.ogeler[1].sonuc).toBe(supported ? "GECTI" : "KALDI");
+    if (supported) { expect(result.editorial?.items[1]).toMatchObject({ ...long, coverDeck: "" }); expect(result.qa.cagri).toBe(12); }
+    else expect(result.editorial).toBeNull();
+  });
+});

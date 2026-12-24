@@ -111,7 +111,7 @@ def load(girdi: Path):
     for n, (it, e) in enumerate(zip(items, edit['items']), 1):
         eslestir(n, it, e)
         for k in ('coverTitle', 'coverDeck', 'detailTitle', 'detailSummary', 'image', 'coverCategory', 'detailCategory'):
-            if not isinstance(e.get(k), str) or not e[k].strip():
+            if not isinstance(e.get(k), str) or (not e[k].strip() and not (k == 'coverDeck' and e[k] == '')):
                 raise Hata(f'öğe {n}: eksik alan {k}')
         image_path(girdi, e['image'])
     image_path(girdi, edit['leadImage']['path'])

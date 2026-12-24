@@ -145,6 +145,8 @@ def kapi_sorunlari(gates, e: dict) -> list[str]:
             continue
         for k in kapilar.LIMITS:
             n = len(e[k])
+            if k == 'coverDeck' and n == 0 and any(a == 'kapak_sigma' and ok for a, ok, _ in gates):
+                continue
             if n > kapilar.LIMITS[k]:
                 if k in KELIME_HEDEF:
                     w = len(e[k].split())
@@ -165,7 +167,7 @@ def kapi_sorunlari(gates, e: dict) -> list[str]:
 def kisaltilacak_alanlar(gates, e: dict) -> list[str]:
     """Yalnız uzunluk kapısı veya tek başına kapak açıklaması taşması: hedef alanları döndürür."""
     kalan = [a for a, ok, _ in gates if not ok]
-    if any(len(e[k]) < kapilar.MIN_LEN[k] for k in kapilar.LIMITS):
+    if any(len(e[k]) < kapilar.MIN_LEN[k] and not (k == 'coverDeck' and e[k] == '' and any(a == 'kapak_sigma' and ok for a, ok, _ in gates)) for k in kapilar.LIMITS):
         return []
     if kalan == ['kapak_sigma'] and kapak_aciklama_hedefi(gates) is not None:
         return ['coverDeck']
@@ -256,6 +258,13 @@ def editorial_kur(day: str, ed_sha: str, model: str, rows: list[dict]) -> dict:
                        **r['taslak'], 'image': f"gorseller/haber-{r['n']}.png"} for r in rows]}
 
 
+def kapak_aciklamasini_uyarla(e: dict, konum: int) -> dict:
+    if len(e['coverDeck']) <= kapilar.LIMITS['coverDeck']:
+        return e
+    yalniz = {**e, 'coverDeck': ''}
+    return yalniz if kapilar.kapak_yerlesim_kontrolu(yalniz, konum)[0] else e
+
+
 def calistir(girdi: Path, cikti: Path, client, model: str) -> dict:
     # Model şemaları yalnız burada gerekir (pydantic) — saf yardımcılar/testler SDK'sız içe aktarılabilsin.
     from pydantic import BaseModel, Field
@@ -321,6 +330,7 @@ def calistir(girdi: Path, cikti: Path, client, model: str) -> dict:
                 log.append({'deneme': deneme, 'hata': str(exc)[:300]})
                 geri = 'Yanıt alınamadı; kurallara uyarak yeniden yaz.'
                 continue
+            e = kapak_aciklamasini_uyarla(e, n)
             gates = kapilar.check(e, item, src, n)
             kayit = lambda g: [{'ad': a, 'gecti': ok, 'ayrinti': d} for a, ok, d in g]  # noqa: E731
             kis = None
@@ -329,7 +339,7 @@ def calistir(girdi: Path, cikti: Path, client, model: str) -> dict:
                 kis = {'alanlar': alanlar, 'taslak': e, 'kapilar': kayit(gates)}
                 try:
                     k = parse(SYSTEM_KISALT, kisaltma_mesaji(e, alanlar), Kisaltma).model_dump()
-                    e = {**e, **{a: k[a] for a in alanlar}}
+                    e = kapak_aciklamasini_uyarla({**e, **{a: k[a] for a in alanlar}}, n)
                     gates = kapilar.check(e, item, src, n)
                 except Exception as exc:  # noqa: BLE001
                     kis['hata'] = str(exc)[:200]

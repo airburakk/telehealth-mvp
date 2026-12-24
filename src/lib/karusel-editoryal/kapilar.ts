@@ -102,6 +102,13 @@ export function klinikOncesiTetik(src: string): string | null {
   return null;
 }
 
+/** A too-long optional cover deck is absent in the published draft; the detail stays byte-identical. */
+export function kapakAciklamasiniUyarla(e: Taslak, konum: number): Taslak {
+  if (cpLen(e.coverDeck) <= LIMITS.coverDeck) return e;
+  const yalniz = { ...e, coverDeck: "" };
+  return kapakYerlesimKontrolu(yalniz, konum)[0] ? yalniz : e;
+}
+
 export function check(e: Taslak, item: KapiItem, src: string, konum?: number): KapiSonucu[] {
   const out: KapiSonucu[] = [];
   const text = ALANLAR.map((k) => e[k]).join(" ");
@@ -109,7 +116,7 @@ export function check(e: Taslak, item: KapiItem, src: string, konum?: number): K
   const fs = fold(src);
 
   // 1) uzunluk
-  const bad = ALANLAR.filter((k) => !(MIN_LEN[k] <= cpLen(e[k]) && cpLen(e[k]) <= LIMITS[k])).map((k) => `${k}=${cpLen(e[k])}`);
+  const bad = ALANLAR.filter((k) => !(k === "coverDeck" && e[k] === "" && konum !== undefined) && !(MIN_LEN[k] <= cpLen(e[k]) && cpLen(e[k]) <= LIMITS[k])).map((k) => `${k}=${cpLen(e[k])}`);
   out.push(["uzunluk", bad.length === 0, bad.join(", ")]);
 
   // 2) sayı kapısı — metindeki her sayı kaynakta (aynı biçimde ya da nokta/virgül eşdeğeriyle) geçmeli.

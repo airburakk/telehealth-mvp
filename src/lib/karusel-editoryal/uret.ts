@@ -11,7 +11,7 @@
 import { createHash } from "node:crypto";
 import type Anthropic from "@anthropic-ai/sdk";
 import { modelParams } from "@/lib/ai-model";
-import { ALANLAR, CAUTION, check, cpLen, fold, LIMITS, MIN_LEN, type KapiSonucu, type Taslak } from "./kapilar";
+import { ALANLAR, CAUTION, check, cpLen, fold, kapakAciklamasiniUyarla, LIMITS, MIN_LEN, type KapiSonucu, type Taslak } from "./kapilar";
 import { collect, edisyonMetni, sourceText, type EdisyonOgesi, type Getir } from "./kaynak";
 import { ictihatMi, ictihatTaslagi } from "./ictihat";
 import ornekVerisi from "./ornekler.json";
@@ -187,6 +187,7 @@ export function kapiSorunlari(gates: KapiSonucu[], e: Taslak): string[] {
     }
     for (const k of ALANLAR) {
       const n = cpLen(e[k]);
+      if (k === "coverDeck" && n === 0 && gates.some(([ad, ok]) => ad === "kapak_sigma" && ok)) continue;
       if (n > LIMITS[k]) {
         const kh = KELIME_HEDEF[k];
         if (kh !== undefined) {
@@ -211,7 +212,7 @@ export function kapiSorunlari(gates: KapiSonucu[], e: Taslak): string[] {
  */
 export function kisaltilacakAlanlar(gates: KapiSonucu[], e: Taslak): (typeof ALANLAR)[number][] {
   const kalan = gates.filter(([, ok]) => !ok).map(([a]) => a);
-  if (ALANLAR.some((k) => cpLen(e[k]) < MIN_LEN[k])) return [];
+  if (ALANLAR.some((k) => !(k === "coverDeck" && e[k] === "" && gates.some(([ad, ok]) => ad === "kapak_sigma" && ok)) && cpLen(e[k]) < MIN_LEN[k])) return [];
   if (kalan.length === 1 && kalan[0] === "kapak_sigma" && kapakAciklamaHedefi(gates) !== undefined) return ["coverDeck"];
   if (kalan.length !== 1 || kalan[0] !== "uzunluk") return [];
   return ALANLAR.filter((k) => cpLen(e[k]) > LIMITS[k]);
@@ -427,6 +428,7 @@ export async function calistir(edGirdi: unknown, o: CalistirSecenek): Promise<{ 
         geri = "Yanıt alınamadı; kurallara uyarak yeniden yaz.";
         continue;
       }
+      e = kapakAciklamasiniUyarla(e, n);
       let gates = check(e, item, src, n);
       const kayit = (g: KapiSonucu[]) => g.map(([ad, gecti, ayrinti]) => ({ ad, gecti, ayrinti }));
       let kisaltma: Kisaltma | undefined;
@@ -437,7 +439,7 @@ export async function calistir(edGirdi: unknown, o: CalistirSecenek): Promise<{ 
           const k = taslakDogrula(await cagir(SYSTEM_KISALT, kisaltmaMesaji(e, alanlar, gates), KISALTMA_TOOL));
           const yeni: Taslak = { ...e };
           for (const a of alanlar) yeni[a] = k[a];
-          e = yeni;
+          e = kapakAciklamasiniUyarla(yeni, n);
           gates = check(e, item, src, n);
         } catch (exc) {
           kisaltma.hata = kisa(exc, 200);
