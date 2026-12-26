@@ -26,6 +26,7 @@ sys.dont_write_bytecode = True
 from PIL import Image, ImageOps, features  # noqa: E402
 import newspaper_cover as nc  # noqa: E402
 import details_renderer as dr  # noqa: E402
+import brand_header  # noqa: E402
 from editoryal.kapak_sigma import KAPAK_YALNIZ_BASLIK, kapak_yerlesim_kontrolu  # noqa: E402
 
 IMG_BOTTOM = 1040      # görselin alt sınırı (hariç) — onaylı kartlarda 1039. satır
@@ -187,6 +188,8 @@ def render(girdi: Path, out: Path) -> dict:
     cards[1] = cover
     try:
         cards[8], _ = dr._closing_master()
+        # Original native source/background/PNG master locks remain mandatory.
+        cards = brand_header.apply(cards)
     except ValueError as exc:
         raise KilitHata(f'kapanış kartı kilidi tutmadı: {exc}') from None
 
@@ -206,7 +209,8 @@ def render(girdi: Path, out: Path) -> dict:
     contact.save(out / 'contact.png')
     qa = {'safeToPublish': False, 'day': day, 'editionRawSha256': ed['rawBodySha256'],
           'editorialSha256': sha((girdi / 'editorial.json').read_bytes()),
-          'closing': 'ana kopya piksel hash\'i birebir tuttu', 'raqm': features.check('raqm'),
+          'closing': 'ana kopya piksel hash\'i birebir tuttu',
+          'brandHeaderVersion': 'approved-24dec-v2', 'brandClosingRgbSha256': brand_header.NEW_CLOSE_RGB, 'raqm': features.check('raqm'),
           'cards': qa_cards, 'files': files, 'kapakAciklamasiAtlanan': kapak_bos,
           'notes': ['Yayın kararı bu çizicinin işi değildir (kalite kapısı ayrı adım).']}
     (out / 'QA.json').write_text(json.dumps(qa, ensure_ascii=False, indent=2), encoding='utf-8')

@@ -1,0 +1,29 @@
+{
+  "approved_reference_02_sha256": "ed109f27fb5de39df6807eff5618ac7648f5331d9600904266fdc35862a284e2",
+  "approved_reference_08_sha256": "cbb0aa3f61c9439b1ed3337f70299ebd4e75fa702020d1666448a954e895a302",
+  "reference": "2026-12-24-Karusel-Kutuphane-V2",
+  "detail_header_crop": [
+    0,
+    0,
+    1080,
+    145
+  ],
+  "lockup_crop": [
+    325,
+    66,
+    830,
+    137
+  ],
+  "detail_header_sha256": "01c56c5453ae9aadbf7614f2913b202e0cd590faac834fa9031d999dad4aa20e",
+  "lockup_sha256": "051031fe1c65db73102ae5d7591479780b8a8d676a3bb3117c8160300118a927",
+  "closing_original_pixel_sha256": "313a636611fbc2d665b6f38d2070d54ee3c5c15a141a89172196130bc07be54d",
+  "closing_new_pixel_sha256": "ff29b39fd40c17a60045bf25fbdec1acf8f8a0faab6ca6436966195ab9dc66b8",
+  "cover_xy": [
+    287,
+    65
+  ],
+  "closing_xy": [
+    287,
+    115
+  ]
+}

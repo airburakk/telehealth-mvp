@@ -15,11 +15,11 @@ def read_json(p): return json.loads(p.read_text(encoding="utf-8"))
 def check(cond, msg):
     if not cond: raise ValueError(msg)
 
-def pack_pair(a, b, boxes):
+def pack_pair(a, b, boxes, *, branded=False):
     # Reuse one masthead and one dateline; preserve every article text pixel.
     # The only crop inside either article is centered on its illustration.
     out = Image.new("RGB", (1080, 1920))
-    out.paste(a.crop((0,60,1080,150)), (0,0))
+    out.paste(a.crop((0,25,1080,115) if branded else (0,60,1080,150)), (0,0))
     y = 90
     for img, box in zip((a,b), boxes):
         x, top, width, h = box
@@ -93,12 +93,16 @@ def package(cards, editorial, day, output):
     for n in NAMES:
         with Image.open(cards/n) as im:
             check(im.size==SIZE,"source size"); images.append(im.convert("RGB"))
+    branded = qa.get("brandHeaderVersion") == "approved-24dec-v2"
+    if branded:
+        import brand_header
+        brand_header.verify_branded(dict(enumerate(images, 1)))
     output.mkdir(exist_ok=False)
     try:
         shutil.copyfile(cards/"01.png",output/"X-01.png")
         for i in range(3):
             n=2+i; j=i*2
-            pack_pair(images[j+1],images[j+2],[entries[j]["imageBox"],entries[j+1]["imageBox"]]).save(output/f"X-{n:02d}.png",optimize=True)
+            pack_pair(images[j+1],images[j+2],[entries[j]["imageBox"],entries[j+1]["imageBox"]], branded=branded).save(output/f"X-{n:02d}.png",optimize=True)
         urls={i+1:entry["sourceUrl"] for i,entry in enumerate(entries) if entry.get("sourceUrl")}
         # Closing card directs readers to Doctorium selection.
         urls[7]="https://doctorium.tr/secki"
