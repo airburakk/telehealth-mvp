@@ -8,8 +8,9 @@ import { sweepBranchReminders, type BranchReminderResult } from "@/lib/branch-re
 // GET /api/cron/trial-sweep — Doctorium DENEME süpürmesi (üç katman Faz A4, kullanıcı kararı 2026-09-05).
 // 07:20 UTC = 10:20 TR (lib/cron-guard CRON_SCHEDULES ↔ vercel.json sözleşmesi; insanca saat — e-posta gönderir).
 //
-// İş: bitişe 7/3/1 gün kala hatırlatma · bitişte "süre doldu" · +60. gün imha bildirimi · +90. gün imha (FAIL-CLOSED:
-// bildirimsiz/erken silme yok; incelemede belgesi olan atlanır) — mantık lib/trial-sweep + lib/doctorium-tiers.
+// 29.12.2026: yalnız eski deneme imha bildirimi ve hesap imhası durduruldu. Hatırlatma,
+// süre sonu uyarısı ve ayrı branş hatırlatması aynen çalışır.
+// Erişim/onam/kayıt ve diğer saklama politikaları bu geçiş korumasıyla değişmez.
 // Kapı ortak (cronGate: Doctorium deploy'unda no-op, CRON_SECRET Bearer). Koşu izi audit CRON_MAINTENANCE satırında
 // (Vercel log saklama kısa — kalıcı iz burası); hata → alarm + 500 (sessiz düşmez).
 //
@@ -28,7 +29,7 @@ export async function GET(req: Request) {
     try {
       br = await sweepBranchReminders();
     } catch (e) {
-      void sendAlert("cron-branch-reminder", "branş uyarısı süpürmesi BAŞARISIZ — deneme süpürmesi tamamlandı", errText(e, "bilinmeyen hata"));
+      void sendAlert("cron-branch-reminder", "branş uyarısı süpürmesi BAŞARISIZ — deneme hatırlatma süpürmesi tamamlandı", errText(e, "bilinmeyen hata"));
     }
     await recordAccess({
       actor: null,
@@ -36,11 +37,11 @@ export async function GET(req: Request) {
       resourceType: "SYSTEM",
       resourceId: "trial-sweep",
       subjectUserId: null,
-      detail: `bakilan=${r.checked} hatirlatma=${r.reminded} bitti=${r.ended} imha-bildirimi=${r.purgeNoticed} silinen=${r.purged} atlanan-bag=${r.skippedTies} atlanan-belge=${r.skippedDocs} hata=${r.failed} | brans: ${br ? `aday=${br.checked} gonderilen=${br.sent} hata=${br.failed}` : "BASARISIZ"}`,
+      detail: `trial-purge-retired=${r.purgeRetired ? "1" : "0"} | bakilan=${r.checked} hatirlatma=${r.reminded} bitti=${r.ended} imha-bildirimi=${r.purgeNoticed} silinen=${r.purged} atlanan-bag=${r.skippedTies} atlanan-belge=${r.skippedDocs} hata=${r.failed} | brans: ${br ? `aday=${br.checked} gonderilen=${br.sent} hata=${br.failed}` : "BASARISIZ"}`,
     });
     return NextResponse.json({ ok: true, ...r, branchReminders: br });
   } catch (e) {
-    void sendAlert("cron-trial-sweep", "trial-sweep cron BAŞARISIZ — deneme hatırlatmaları/imha koşmadı", errText(e, "bilinmeyen hata"));
+    void sendAlert("cron-trial-sweep", "trial-sweep cron BAŞARISIZ — deneme hatırlatma süpürmesi veya denetim", errText(e, "bilinmeyen hata"));
     return NextResponse.json({ error: "trial-sweep başarısız." }, { status: 500 });
   }
 }
