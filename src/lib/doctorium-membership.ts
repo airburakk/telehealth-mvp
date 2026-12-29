@@ -33,7 +33,6 @@ import type { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { recordAccess } from "./audit";
 import type { SessionUser } from "./session";
-import { LOCKED_PURGE_DAYS } from "./doctorium-tiers";
 
 /** Doctor satırına foreign key ile bağlı KLİNİK kayıtlar (AURA tarafı). */
 export type ClinicalTies = { cases: number; consultations: number; reviews: number };
@@ -166,31 +165,14 @@ async function closeAccountRows(tx: Prisma.TransactionClient, userId: string, do
 
 export type TrialPurgeResult = "purged" | "skipped-ties" | "skipped-docs";
 
-/**
- * DENEME İMHASI (üç katman Faz A4, kullanıcı kararı 2026-09-05) — trial-sweep cron'u çağırır: deneme süresi bitmiş,
- * LOCKED_PURGE_DAYS geçmiş, imha bildirimi gitmiş ve DOĞRULAMA YAPILMAMIŞ hesap. Karar (tarih/bildirim) lib/doctorium-tiers
- * shouldPurgeLockedTrial'da; burası yalnız FAIL-CLOSED korkuluklar + aynı kapatma gövdesi:
- *   · klinik bağ varsa (Aşama 1 hesabında beklenmez) → atla — Doctorium başkasının klinik kaydına karar vermez;
- *   · İNCELEMEDE (PENDING) belgesi varsa → atla — kişi belge yükledi, incelemeci karar vermedi; kullanıcının fiili bekletilir.
- * Audit: DOCTORIUM_TRIAL_PURGE (actor null — cron; özne silinen hesap, cuid yetim → anonim).
+/** Geçiş güvenliği (29.12.2026): Eski deneme otomatik imha yolu durduruldu.
+ * Her olası doğrudan çağrı veri katmanına ulaşmadan hata ile kesilir.
+ * Kendi hesabını kapatma ve ayrı terk edilmiş hesap imhası bu kapsamda DEĞİLDİR.
  */
 export async function purgeTrialAccount(userId: string, doctorId: string): Promise<TrialPurgeResult> {
-  const ties = await countClinicalTies(doctorId);
-  if (hasClinicalTies(ties)) return "skipped-ties";
-  const pending = await db.doctorDocument.count({ where: { doctorId, status: "PENDING" } });
-  if (pending > 0) return "skipped-docs";
-
-  const now = new Date();
-  const counts = await db.$transaction((tx) => closeAccountRows(tx, userId, doctorId, now));
-  await recordAccess({
-    actor: null,
-    action: "DOCTORIUM_TRIAL_PURGE",
-    resourceType: "User",
-    resourceId: userId,
-    subjectUserId: userId,
-    detail: `deneme süresi + ${LOCKED_PURGE_DAYS} günlük saklama süresi doldu, doğrulama yapılmadı; hesap ve üyelik verisi silindi (silinen: ${counts.saved} kayıt, ${counts.follows} takip, ${counts.points} puan hareketi, ${counts.digests} özet)`,
-  });
-  return "purged";
+  void userId;
+  void doctorId;
+  throw new Error("Legacy Doctorium trial purge retired");
 }
 
 export type AbandonedPurgeResult = "purged" | "skipped-ties" | "skipped-docs";

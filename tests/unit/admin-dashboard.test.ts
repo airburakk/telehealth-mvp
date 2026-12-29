@@ -78,8 +78,8 @@ describe("summarizeMembers", () => {
     ];
     const s = summarizeMembers(ms, NOW, { waitingLimit: 3 });
     expect(s.waiting).toMatchObject({ trial: 2, locked: 1, studentEmail: 1 });
-    expect(s.waiting.rows.map((r) => r.name)).toEqual(["Öğr", "Kısa", "Kilit"]);
-    expect(s.waiting.rows[2].detail).toBe("Deneme doldu · imhaya 10 gün");
+    expect(s.waiting.rows.map((r) => r.name)).toEqual(["Öğr", "Kilit", "Kısa"]);
+    expect(s.waiting.rows[1]).toMatchObject({detail:"Deneme doldu · otomatik silme durduruldu",days:0});
   });
 
   it("son katılanlar en yeni önde; öğrencide üniversite, doktorda branş; adsız güvenli", () => {

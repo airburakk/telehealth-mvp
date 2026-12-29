@@ -4,7 +4,7 @@
 //
 // Dört soru:
 //   1. e-Devlet mezun belgesi paylaşılıp diploma doğrulandı mı?  → diplomaVerifiedAt
-//   2. Deneme süresinin bitmesine kaç gün kaldı (bittiyse imhaya kaç gün)? → trialEndsAt (+ LOCKED_PURGE_DAYS)
+//   2. Deneme süresinin bitmesine kaç gün kaldı (bittiyse otomatik silme durumu)? → trialEndsAt
 //   3. Branş sınıflandırılmış mı?                                  → branch (lib/procedures branchKeyFromLabel)
 //   4. Üyeye hangi uyarı gitti, sıradaki ne zaman gidecek?         → trialAlertsSent (trial-sweep cron'u yazar)
 //
@@ -20,11 +20,9 @@
 
 import {
   doctoriumAudience,
-  LOCKED_PURGE_DAYS,
   parseTrialAlerts,
   purgeNoticeSentAt,
   TRIAL_ALERT_THRESHOLDS,
-  TRIAL_PURGE_NOTICE_DAYS,
   trialDaysLeft,
   type TierStamps,
 } from "./doctorium-tiers";
@@ -123,12 +121,10 @@ export function memberTrialRow(p: MemberTrialInput, now: Date): MemberTrialRow {
       };
       reasons.push(daysLeft <= 7 ? "ending" : "trial");
     } else {
-      // LOCKED: portal kapalı; bitimden LOCKED_PURGE_DAYS sonra (bildirim şartıyla) silinir.
-      const purgeAt = new Date(ends.getTime() + LOCKED_PURGE_DAYS * DAY_MS);
-      const toPurge = Math.max(0, Math.ceil((purgeAt.getTime() - now.getTime()) / DAY_MS));
+      // LOCKED: portal hâlâ kapalı, eski otomatik hesap imhası durduruldu.
       trial = {
         text: "Süre doldu · portal kapalı",
-        sub: toPurge > 0 ? `silinmesine ${toPurge} gün (${dateTr(purgeAt)})` : "silinme bildirim şartını bekliyor",
+        sub: "Otomatik silme durduruldu",
         tone: "danger",
       };
       reasons.push("locked");
@@ -182,9 +178,7 @@ function nextAlert(ends: Date, sent: ReadonlySet<string>, now: Date): string | n
     return `${t} gün kala uyarısı · ${dateTr(new Date(ends.getTime() - t * DAY_MS))}`;
   }
   if (!sent.has("ended")) return "süre doldu bildirimi · bugün";
-  if (!sent.has("purge-notice")) {
-    const at = new Date(ends.getTime() + (LOCKED_PURGE_DAYS - TRIAL_PURGE_NOTICE_DAYS) * DAY_MS);
-    return `silinme bildirimi · ${dateTr(at)}`;
-  }
+  // Eski imha bildirimi artık planlanmaz. Tarihsel gönderimler alertCell
+  // tarafından tarihleriyle gösterilmeye devam eder.
   return null;
 }

@@ -54,7 +54,7 @@ describe("memberTrialRow — Üye Analitiği e-Devlet + deneme + uyarı hücrele
     expect(r.alert.sub).toMatch(/^sıradaki: 1 gün kala uyarısı/);
   });
 
-  it("süresi dolan hesap: imhaya kalan gün + silinme bildirimi tarihi", () => {
+  it("süresi dolan hesap: silme durduruldu, tarihsel silinme bildirimi saklı", () => {
     const r = memberTrialRow(
       {
         ...base,
@@ -64,8 +64,9 @@ describe("memberTrialRow — Üye Analitiği e-Devlet + deneme + uyarı hücrele
       NOW,
     );
     expect(r.trial.text).toBe("Süre doldu · portal kapalı");
-    expect(r.trial.sub).toMatch(/^silinmesine 20 gün/);
+    expect(r.trial.sub).toBe("Otomatik silme durduruldu");
     expect(r.alert.text).toBe("Silinme bildirimi gitti");
+    expect(r.alert.sub).toBe("5 Eki 2026");
     expect(r.reasons).toEqual(["locked"]);
   });
 
@@ -115,4 +116,14 @@ describe("branchIssue — branş sınıflandırması (canlıda görülen değerl
     expect(branchIssue("  ")?.text).toBe("Branş seçilmemiş");
     expect(branchIssue(null)?.text).toBe("Branş seçilmemiş");
   });
+});
+
+it("kilitli hesapta eski silinme bildirimi artık sıradaki tahmin değildir; olağan süre sonu korunur", () => {
+  const ends = new Date(NOW.getTime() - 80 * DAY);
+  const done = memberTrialRow({...base,trialEndsAt:ends,trialAlertsSent:JSON.stringify(["1","3","7","ended"])},NOW);
+  expect(done.trial.sub).toBe("Otomatik silme durduruldu");
+  expect(done.alert.text).toBe("Süre doldu bildirimi gitti");
+  expect(done.alert.sub).toBeNull();
+  const notEnded = memberTrialRow({...base,trialEndsAt:ends,trialAlertsSent:JSON.stringify(["1","3","7"])},NOW);
+  expect(notEnded.alert.sub).toBe("sıradaki: süre doldu bildirimi · bugün");
 });

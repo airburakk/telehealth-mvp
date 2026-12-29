@@ -9,7 +9,7 @@
 //
 // Gün kovaları Türkiye takvim günüdür (lib/iso-day todayIsoTr) — UTC'de 21:00'den sonraki kayıt ertesi güne düşmesin.
 
-import { doctoriumAudience, trialDaysLeft, LOCKED_PURGE_DAYS, type DoctoriumAudience, type TierStamps } from "./doctorium-tiers";
+import { doctoriumAudience, trialDaysLeft, type DoctoriumAudience, type TierStamps } from "./doctorium-tiers";
 import { todayIsoTr } from "./iso-day";
 
 const HOUR = 3600_000;
@@ -77,7 +77,7 @@ export interface WaitingRow {
   name: string;
   detail: string;
   kind: WaitingKind;
-  /** Sıralama/ton anahtarı: denemede kalan gün, öğrencide bekleme günü (negatif = gecikmiş), kilitte imhaya kalan gün. */
+  /** Sıralama/ton anahtarı: denemede kalan gün, öğrencide bekleme günü (negatif = gecikmiş), kilitte artık imha yok; sıralama anahtarı 0. */
   days: number;
 }
 
@@ -165,14 +165,13 @@ export function summarizeMembers(members: readonly DashboardMember[], now: Date,
       const left = trialDaysLeft(m.p.trialEndsAt, now);
       rows.push({ userId: m.userId, name: displayName(m.name), kind: "trial", days: left, detail: `Deneme · ${left} gün kaldı` });
     } else if (k === "LOCKED" && m.p.trialEndsAt) {
-      const purgeIn = Math.max(0, LOCKED_PURGE_DAYS - Math.floor((t - m.p.trialEndsAt.getTime()) / DAY));
-      rows.push({ userId: m.userId, name: displayName(m.name), kind: "locked", days: purgeIn, detail: `Deneme doldu · imhaya ${purgeIn} gün` });
+      rows.push({ userId: m.userId, name: displayName(m.name), kind: "locked", days: 0, detail: "Deneme doldu · otomatik silme durduruldu" });
     } else if (k === "UNVERIFIED" && m.p.studentTrack) {
       const waited = Math.floor((t - m.createdAt.getTime()) / DAY);
       rows.push({ userId: m.userId, name: displayName(m.name), kind: "student-email", days: -waited, detail: `Öğrenci e-postası · ${waited} gündür bekliyor` });
     }
   }
-  // En acil önde: az günü kalan deneme, imhası yaklaşan kilit, en uzun bekleyen öğrenci — ortak eksen `days` küçükten büyüğe.
+  // Önce bekleyen öğrenci ve kilitli hesap, sonra az günü kalan deneme — ortak eksen `days` küçükten büyüğe.
   rows.sort((a, b) => a.days - b.days || a.name.localeCompare(b.name, "tr"));
   const waiting = {
     rows: rows.slice(0, opts.waitingLimit ?? 4),
