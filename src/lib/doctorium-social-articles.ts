@@ -16,6 +16,8 @@ export const SOCIAL_ARTICLES_TITLE = 'Sosyal medyada yayımlanan yazılar';
 export const SOCIAL_ARTICLES_PATH = '/doktor/doctorium/sosyal-yazilar';
 
 const entries = [
+  ["2138973047243645069","2027-01-01T12:18:09.317Z","Şiddete uğrayan hekim hastaya bakmayı bırakabilir mi?","30 Aralık 2026 Hasta Hakları Yönetmeliği m.43/B: şiddet sonrası hizmetten çekilme talebi, yönetici kararı, acil hizmet istisnası ve güvenli devir.","Sağlık hukuku"],
+  ["2138211666600886578","2026-12-30T09:52:42.026Z","Komplikasyon kabul edildi. Peki ONAM neden yine belirleyici oldu?","AYM B. No 2021/13476: aydınlatma yükümlülüğü, hastanın karar verme hakkı ve işlem öncesinde hekim için beş soru.","Sağlık hukuku"],
   ["2136481046795268333","2026-12-25T15:15:50.111Z","132. DHY Tercih Rehberi: Kaydetmek yetmez","132. DHY kurasında tercih kesinleştirme, en fazla 10 tercih, gerekli belgeler ve 28 Aralık saat 18.00 son başvuru kontrol listesi.","Hekim atamaları"],
   ["2133948520746909861","2026-12-18T15:32:28.849Z","YLSY 2026: Tıp mezunları REBUS’ta hangi kodu seçmeli?","Tıp mezunları için 3374 kodu, REBUS tercih adımları ve 22 Aralık başvuru takvimi.","Doctorium Student"],
   ["2128845907042922595","2026-12-04T13:36:30.940Z","Yurt dışında klinik staj için son sınıfı beklemek şart mı?","Galway ve Trinity College Dublin’in 2027 yazı klinik stajları: uygunluk, belge hazırlığı ve başvuru ücretleri.","Doctorium Student"],
